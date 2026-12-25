@@ -9,6 +9,7 @@ import Image from 'next/image';
 import Footer from '../components/footer';
 import Switcher from '../components/switcher';
 import { HiChevronRight } from "react-icons/hi";
+import { trackOnlinePurchase } from "@/lib/gtag";
 
 const berkshireSwash = Berkshire_Swash({
     weight: '400',
@@ -28,7 +29,15 @@ function SuccessContent() {
     useEffect(() => {
         const savedData = localStorage.getItem('rukmanaPendingOrder');
         if (savedData) {
-            setBookingData(JSON.parse(savedData));
+            const parsedOrder = JSON.parse(savedData);
+            setBookingData(parsedOrder);
+            trackOnlinePurchase({
+                orderId,
+                id: parsedOrder.id,
+                productName: parsedOrder.productName,
+                price: parsedOrder.price,
+                quantity: parsedOrder.quantity,
+            });
             localStorage.removeItem('rukmanaPendingOrder'); 
         }
 

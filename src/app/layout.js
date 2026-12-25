@@ -3,7 +3,7 @@ import Script from "next/script";
 import "./assets/css/tailwind.css";
 import "./assets/css/materialdesignicons.min.css";
 import WhatsappButton from "./components/WhatsappButton";
-import { SITE_URL } from "@/lib/config";  
+import { SITE_URL, GOOGLE_ADS_ID, GOOGLE_TAG_ID } from "@/lib/config";  
 
 const dm_sans = DM_Sans({
   subsets: ["latin"],
@@ -50,7 +50,7 @@ export default function RootLayout({ children }) {
       
       <body className={`${dm_sans.variable} ${dancing_script.variable}  bg-white dark:bg-slate-900`}>
         <Script 
-            src="https://www.googletagmanager.com/gtag/js?id=AW-861201458" 
+            src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`} 
             strategy="afterInteractive" 
         />
         <Script id="google-ads-config" strategy="afterInteractive">
@@ -58,7 +58,8 @@ export default function RootLayout({ children }) {
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 gtag('js', new Date());
-                gtag('config', 'AW-861201458');
+                gtag('config', '${GOOGLE_ADS_ID}');
+                gtag('config', '${GOOGLE_TAG_ID}');
             `}
         </Script>
 

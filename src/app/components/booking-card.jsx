@@ -7,6 +7,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { productPrices } from "@/app/data/price";
+import { trackBeginCheckout } from "@/lib/gtag";
 
 const USD_RATE = 16000;
 const AUD_RATE = 10300;
@@ -56,6 +57,7 @@ export default function BookingCard({ price = 0, slug }) {
     // Alur 1: Reserve Now (Online Payment via Xendit)
     const goToCheckout = () => {
         const finalTraveler = (traveler === '' || traveler < 1) ? 2 : traveler;
+        trackBeginCheckout({ slug, packageType, pax: finalTraveler, unitPrice, totalPrice: unitPrice * finalTraveler });
         const url = `/checkout?slug=${slug}&pax=${finalTraveler}&type=${encodeURIComponent(packageType)}&date=${startDate.toISOString()}&method=xendit`;
         router.push(url);
     };
@@ -63,6 +65,7 @@ export default function BookingCard({ price = 0, slug }) {
     // Alur 2: Pay on the Spot (Booking form -> WhatsApp Admin)
     const goToWhatsAppCheckout = () => {
         const finalTraveler = (traveler === '' || traveler < 1) ? 2 : traveler;
+        trackBeginCheckout({ slug, packageType, pax: finalTraveler, unitPrice, totalPrice: unitPrice * finalTraveler });
         const url = `/checkout?slug=${slug}&pax=${finalTraveler}&type=${encodeURIComponent(packageType)}&date=${startDate.toISOString()}&method=whatsapp`;
         router.push(url);
     };

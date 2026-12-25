@@ -4,36 +4,44 @@ import { FaPersonWalkingLuggage } from "react-icons/fa6";
 
 export const topDestination = [
     {
-        image: '/images/listing/angel-billabong.jpg',
-        place: 'Angel Billabong'
+        image: '/images/tours/west-nusa-penida-tour/1.jpg',
+        place: 'Kelingking Beach',
+        link: '/tours/west-nusa-penida-tour'
     },
     {
-        image: '/images/listing/broken-beach.jpg',
-        place: 'Broken Beach'
+        image: '/images/tours/west-nusa-penida-tour/2.jpg',
+        place: 'Broken Beach',
+        link: '/tours/west-nusa-penida-tour'
     },
     {
-        image: '/images/listing/diamond-beach.jpg',
-        place: 'Diamond Beach'
+        image: '/images/tours/west-nusa-penida-tour/3.jpg',
+        place: 'Angel’s Billabong',
+        link: '/tours/west-nusa-penida-tour'
     },
     {
-        image: '/images/listing/kelingking-beach.jpg',
-        place: 'Klingking Beach'
+        image: '/images/tours/east-nusa-penida-tour/2.jpg',
+        place: 'Diamond Beach',
+        link: '/tours/east-nusa-penida-tour'
     },
     {
-        image: '/images/listing/crystal-bay.jpg',
-        place: 'Crystal Bay'
+        image: '/images/tours/east-nusa-penida-tour/1.jpg',
+        place: 'Tree House Molenteng',
+        link: '/tours/east-nusa-penida-tour'
     },
     {
-        image: '/images/listing/Rumah-pohon.jpg',
-        place: 'Rumah Pohon'
+        image: '/images/tours/snorkeling-at-manta-point/1.jpg',
+        place: 'Manta Point',
+        link: '/tours/snorkeling-at-manta-point'
     },
     {
-        image: '/images/listing/manta-bay.jpg',
-        place: 'Manta Bay'
+        image: '/images/tours/west-nusa-penida-tour/4.jpg',
+        place: 'Crystal Bay',
+        link: '/tours/west-nusa-penida-tour'
     },
     {
-        image: '/images/listing/nusa-penida-harbour.jpg',
-        place: 'Nusa Penida Harbour'
+        image: '/images/tours/private-nusa-lembongan-tour/1.jpg',
+        place: 'Nusa Lembongan',
+        link: '/tours/private-nusa-lembongan-tour'
     },
 ];
 

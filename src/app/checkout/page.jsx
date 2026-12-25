@@ -3,6 +3,7 @@ import Link from 'next/link';
 import React, { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { productPrices } from "@/app/data/price";
+import { trackPayOnSpotBooking } from "@/lib/gtag";
 import { HiChevronRight } from "react-icons/hi";
 import { FaWhatsapp } from "react-icons/fa";
 import { FiMapPin, FiClock, FiCheckCircle } from "react-icons/fi";
@@ -133,6 +134,15 @@ function CheckoutContent() {
     // 5. Alur Pay on the Spot (Direct ke WhatsApp Admin)
     const handleWhatsAppCheckout = () => {
         if (!validateForm()) return;
+
+        trackPayOnSpotBooking({
+            slug,
+            title: formattedTitle,
+            packageType: type,
+            pax,
+            unitPrice,
+            totalPrice,
+        });
 
         const message = `*NEW BOOKING (PAY ON THE SPOT)*\n\n` +
             `*Tour Package:* ${formattedTitle}\n` +

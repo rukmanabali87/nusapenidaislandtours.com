@@ -35,8 +35,8 @@ export default function Home() {
                     muted
                     loop
                     playsInline
-                    preload="metadata"
-                    poster="/images/2.jpg"
+                    preload="none"
+                    poster="/images/bg/wide-view-kelingking-beach.jpg"
                     className="absolute inset-0 w-full h-full object-cover"
                     >
                     <source src="/videos/landing-page.mp4" type="video/mp4" />
@@ -95,7 +95,7 @@ export default function Home() {
                                                 height={0}
                                                 sizes="100vw"
                                                 style={{ width: "100%", height: "auto" }}
-                                                className="scale-125 group-hover:scale-100 duration-500"
+                                                className="scale-100 group-hover:scale-105 duration-500"
                                             />
                                         )}
                                     </Link>
