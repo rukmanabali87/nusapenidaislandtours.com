@@ -13,7 +13,7 @@ export default function WhyChooseUs(){
 
                 {/* Title */}
                 <div className="text-center mb-12">
-                    <h3 className="mb-6 md:text-3xl text-2xl md:leading-normal leading-normal font-semibold text-slate-900">
+                    <h3 className="mb-6 md:text-3xl text-2xl md:leading-normal leading-normal font-semibold text-slate-900 dark:text-white">
                         Why Travelers Trust Nusa Penida Island Tours
                     </h3>
                 </div>
@@ -25,10 +25,10 @@ export default function WhyChooseUs(){
                     <div className="p-6 rounded-md shadow dark:shadow-gray-700 transition">
                         <TbReportMoney className="h-12 w-12 mx-auto mb-6 text-primary" />
                         <h4 className="text-xl font-semibold min-h-[70px]">
-                            Transparent Pricing
+                            All-In & Fully Insured
                         </h4>
-                        <p className="text-slate-400 leading-relaxed dark:shadow-gray-700">
-                            Enjoy clear, upfront pricing with no hidden costs — what you see is exactly what you pay.
+                        <p className="text-slate-400 leading-relaxed">
+                            Every package includes island retribution fees and full travel insurance coverage throughout your trip — zero hidden harbor costs.
                         </p>
                     </div>
 

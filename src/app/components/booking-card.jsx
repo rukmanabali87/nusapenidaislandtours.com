@@ -177,7 +177,11 @@ export default function BookingCard({ price = 0, slug }) {
                             </button>
                         </div>
 
-                        <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-1 text-xs text-slate-500 dark:text-slate-400">
+                        <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-1.5 text-xs text-slate-500 dark:text-slate-400">
+                            <div className="flex items-center gap-1.5">
+                                <FiCheckCircle className="text-emerald-600 shrink-0 size-3.5" />
+                                <span>Full trip travel insurance & island tax (IDR 25K) included</span>
+                            </div>
                             <div className="flex items-center gap-1.5">
                                 <FiCheckCircle className="text-emerald-600 shrink-0 size-3.5" />
                                 <span>No hidden fees • Private car & fast boat included</span>
