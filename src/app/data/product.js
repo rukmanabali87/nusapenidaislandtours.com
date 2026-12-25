@@ -36,9 +36,9 @@ export const products = [
         ],
 
         tourDetailAbout: [
-            { icon: "clock", name: "Duration", title: "12 Hours (Approx.)" },
-            { icon: "activity", name: "Type", title: "Tour" },
-            { icon: "users", name: "Group Size", title: "15 Peoples" },
+            { icon: "clock", name: "Duration", title: "10–12 Hours" },
+            { icon: "activity", name: "Type", title: "Private Tour" },
+            { icon: "users", name: "Group Size", title: "Private (1–15 Pax)" },
             { icon: "globe", name: "Languages", title: "English" },
             { icon: "dollar", name: "Start Price", title: `From IDR ${getLowestPrice("west-nusa-penida-tour").toLocaleString("id-ID")}` },
         ],
@@ -46,130 +46,130 @@ export const products = [
         highlightsData: [
             {
                 icon: "car",
-                title: "Private Car & Driver",
-                desc: "Explore comfortably with an expert local island driver.",
+                title: "100% Private Car & Driver",
+                desc: "Your own AC car & local driver-guide (doubles as your photographer).",
             },
             {
                 icon: "fastBoat",
-                title: "Fast Boat Tickets Included",
-                desc: "Round-trip fast boat from Sanur to Nusa Penida.",
+                title: "Fast Boat & Lunch Included",
+                desc: "Round-trip Sanur fast boat tickets, island lunch & all entry fees.",
             },
             {
                 icon: "island",
-                title: "Top Destinations",
-                desc: "Visit Kelingking, Broken Beach, Angel Billabong, and Crystal Bay.",
+                title: "4 Iconic West Coast Spots",
+                desc: "Visit Kelingking T-Rex Cliff, Broken Beach, Angel’s Billabong & Crystal Bay.",
             },
         ],
 
         itineraryData: [
             {
-                time: "08:00 AM",
-                title: "Fast Boat Check-In",
-                desc: "Check-in at Sanur Harbour and prepare for departure to Nusa Penida."
+                time: "06:30 AM",
+                title: "Bali Hotel Pick-Up (Optional)",
+                desc: "Private AC pick-up from your Bali hotel if you select 'With Hotel Transfer'. Guests selecting 'Without Hotel Transfer' meet directly at our Sanur Harbour office by 07:45 AM."
+            },
+            {
+                time: "07:45 AM",
+                title: "Fast Boat Check-In at Sanur Harbour",
+                desc: "Assisted check-in at our Sanur Harbour office (Jl. Pantai Matahari Terbit) and boarding preparation."
             },
             {
                 time: "08:30 AM",
-                title: "Depart to Nusa Penida",
-                desc: "Fast boat transfer from Sanur to Nusa Penida."
+                title: "Fast Boat to Nusa Penida",
+                desc: "Scenic 45-minute fast boat crossing from Sanur Harbour to Nusa Penida."
             },
             {
-                time: "09:30 AM",
-                title: "Arrival & Start Tour",
-                desc: "Meet your driver and begin the West Nusa Penida tour."
+                time: "09:15 AM",
+                title: "Arrival & Meet Your Private Driver",
+                desc: "Personal welcome with name sign at Nusa Penida Harbour and depart in your private AC car."
             },
             {
-                time: "10:30 AM",
-                title: "Kelingking Beach",
-                desc: "Enjoy the iconic cliff views and take photos."
+                time: "10:15 AM",
+                title: "Kelingking Beach (T-Rex Cliff)",
+                desc: "Take in the world-famous T-Rex cliff panorama while your driver helps capture the best photos."
             },
             {
                 time: "11:45 AM",
-                title: "Broken Beach",
-                desc: "Visit the famous natural rock arch formation."
+                title: "Broken Beach (Pasih Uug)",
+                desc: "Walk around the dramatic natural coastal rock arch overlooking turquoise waters."
             },
             {
                 time: "12:30 PM",
                 title: "Angel’s Billabong",
-                desc: "Explore the natural infinity pool by the sea."
+                desc: "Explore the crystal-clear natural rock infinity pool right beside the Indian Ocean."
             },
             {
-                time: "01:30 PM",
-                title: "Lunch Break",
-                desc: "Lunch at a local restaurant (personal expenses)."
+                time: "01:15 PM",
+                title: "Lunch at Local Restaurant (Included)",
+                desc: "Relax and enjoy an Indonesian lunch at a comfortable local island restaurant."
             },
             {
-                time: "02:45 PM",
-                title: "Crystal Bay",
-                desc: "Relax at the beautiful white sand beach."
+                time: "02:30 PM",
+                title: "Crystal Bay Beach",
+                desc: "Unwind, swim, or sunbathe on the calm palm-fringed white sand beach."
             },
             {
                 time: "04:00 PM",
-                title: "Return to Harbour",
-                desc: "Transfer back to Nusa Penida Harbour."
+                title: "Return to Nusa Penida Harbour",
+                desc: "Private transfer back to the harbor and afternoon fast boat check-in."
             },
             {
                 time: "04:30 PM",
-                title: "Fast Boat to Sanur",
-                desc: "Return by fast boat to Sanur."
+                title: "Fast Boat Back to Sanur",
+                desc: "Return fast boat crossing to Sanur Harbour, Bali."
             },
             {
                 time: "05:30 PM",
-                title: "Arrival in Sanur",
-                desc: "Arrive at Sanur Harbour."
-            },
-            {
-                time: "06:00 PM",
-                title: "Hotel Drop-Off",
-                desc: "Transfer back to your hotel."
+                title: "Arrival in Sanur & Hotel Drop-Off",
+                desc: "Arrive at Sanur Harbour (or private drop-off back to your Bali hotel if 'With Hotel Transfer' is selected)."
             },
         ],
 
         inclusionsData: {
             included: [
-                "Private Air-Conditioned Car & Driver",
-                "English-Speaking Local Guide",
-                "Hotel pick-up & drop-off in Bali (Optional)",
-                "Return fast boat ticket",
-                "Lunch at Local Restaurant",
-                "Travel Insurance",
-                "All entrance tickets",
-                "Parking Fees",
+                "Private Air-Conditioned Car & Fuel on Nusa Penida (Never Shared)",
+                "English-Speaking Local Driver-Guide (Assists with Photos)",
+                "Round-Trip Fast Boat Tickets (Sanur ↔ Nusa Penida)",
+                "Indonesian Lunch at Local Island Restaurant",
+                "All Attraction Entrance Tickets & Parking Fees",
+                "Bali Hotel Pick-Up & Drop-Off (When 'With Hotel Transfer' Option Selected)",
+                "Fast Boat Travel Insurance",
             ],
             excluded: [
-                "Personal Expenses",
+                "Nusa Penida Government Island Retribution Fee (IDR 25,000 / person paid at harbor)",
+                "Personal Expenses & Extra Beverages",
             ],
         },
 
         faqData: [
             {
                 id: 1,
-                title: "Is this a full-day tour?",
-                desc: "Yes, this is a full-day tour starting in the morning and returning to Bali in the late afternoon."
+                title: "Is this a 100% private tour?",
+                desc: "Yes! Your car and driver-guide on Nusa Penida are 100% private for your group only—you will never be combined with strangers in the vehicle. (The fast boat crossing between Sanur and Nusa Penida is a standard public fast boat)."
             },
             {
                 id: 2,
-                title: "Is this a private tour?",
-                desc: "Yes, this is a private tour with a dedicated driver and private air-conditioned vehicle in Nusa Penida."
+                title: "What is the difference between 'Without Hotel Transfer' and 'With Hotel Transfer'?",
+                desc: "'Without Hotel Transfer' is our best-value option if you prefer to take your own Grab/Gojek or stay near Sanur—simply meet our team at our Sanur Harbour office by 07:45 AM. 'With Hotel Transfer' includes private round-trip AC pick-up and drop-off directly from your Bali hotel (covering Sanur, Kuta, Legian, Seminyak, Canggu, Jimbaran, Nusa Dua, Denpasar, and Central Ubud)."
             },
             {
                 id: 3,
-                title: "Are fast boat tickets included?",
-                desc: "Yes, return fast boat tickets from Sanur to Nusa Penida are included in the package."
+                title: "Is lunch included in the tour price?",
+                desc: "Yes, an Indonesian lunch at a local island restaurant is included in your package (vegetarian and halal-friendly options available)."
             },
             {
                 id: 4,
-                title: "Is lunch included in the tour price?",
-                desc: "Lunch is not included and will be at your own expense at a local restaurant."
+                title: "How does 'Pay on the Spot' work?",
+                desc: "Select your date and click 'Pay on the Spot' to confirm your reservation instantly via WhatsApp with no upfront credit card charge. You can pay upon morning hotel pick-up or at our Sanur Harbour check-in office."
             },
             {
                 id: 5,
-                title: "What places will we visit?",
-                desc: "You will visit Kelingking Beach, Broken Beach, Angel’s Billabong, and Crystal Bay."
+                title: "Are fast boat tickets and entrance fees included?",
+                desc: "Yes, round-trip fast boat tickets from Sanur and all attraction entrance & parking fees on the itinerary are included. Only the local government island entry tax (IDR 25,000 / ~$1.60 USD per person) is collected directly by harbor authorities."
             },
             {
                 id: 6,
-                title: "Is the tour suitable for families?",
-                desc: "Yes, this tour is suitable for couples, families, and travelers who want a comfortable private experience."
+                title: "Is this tour suitable for couples and families?",
+                desc: "Yes, because it is a private tour, your driver adjusts the pace to suit couples, families with children, or groups of friends."
             },
         ],
     },
@@ -196,9 +196,9 @@ export const products = [
         ],
 
         tourDetailAbout: [
-            { icon: "clock", name: "Duration", title: "12 Hours (Approx.)" },
-            { icon: "activity", name: "Type", title: "Tour" },
-            { icon: "users", name: "Group Size", title: "15 Peoples" },
+            { icon: "clock", name: "Duration", title: "10–12 Hours" },
+            { icon: "activity", name: "Type", title: "Private Tour" },
+            { icon: "users", name: "Group Size", title: "Private (1–15 Pax)" },
             { icon: "globe", name: "Languages", title: "English" },
             { icon: "dollar", name: "Start Price", title: `From IDR ${getLowestPrice("east-nusa-penida-tour").toLocaleString("id-ID")}` },
         ],
@@ -367,9 +367,9 @@ export const products = [
         ],
 
         tourDetailAbout: [
-            { icon: "clock", name: "Duration", title: "12 Hours (Approx.)" },
-            { icon: "activity", name: "Type", title: "Tour" },
-            { icon: "users", name: "Group Size", title: "15 Peoples" },
+            { icon: "clock", name: "Duration", title: "10–12 Hours" },
+            { icon: "activity", name: "Type", title: "Private Tour" },
+            { icon: "users", name: "Group Size", title: "Private (1–15 Pax)" },
             { icon: "globe", name: "Languages", title: "English" },
             { icon: "dollar", name: "Start Price", title: `From IDR ${getLowestPrice("west-nusa-penida-snorkeling-tour").toLocaleString("id-ID")}` },
         ],
@@ -425,8 +425,8 @@ export const products = [
             },
             {
                 time: "01:30 PM",
-                title: "Lunch Break",
-                desc: "Lunch at a local restaurant (personal expense)."
+                title: "Lunch Break (Included)",
+                desc: "Enjoy an Indonesian lunch at a local island restaurant."
             },
             {
                 time: "02:30 PM",
@@ -493,7 +493,7 @@ export const products = [
             {
                 id: 4,
                 title: "Is lunch included in the package?",
-                desc: "Lunch is optional and at personal expense unless otherwise stated in your package details."
+                desc: "Yes, an Indonesian lunch at a local restaurant on Nusa Penida is included in the package."
             },
             {
                 id: 5,
@@ -533,9 +533,9 @@ export const products = [
         ],
 
         tourDetailAbout: [
-            { icon: "clock", name: "Duration", title: "12 Hours (Approx.)" },
-            { icon: "activity", name: "Type", title: "Tour" },
-            { icon: "users", name: "Group Size", title: "15 Peoples" },
+            { icon: "clock", name: "Duration", title: "11–12 Hours" },
+            { icon: "activity", name: "Type", title: "Private Tour" },
+            { icon: "users", name: "Group Size", title: "Private (1–15 Pax)" },
             { icon: "globe", name: "Languages", title: "English" },
             { icon: "dollar", name: "Start Price", title: `From IDR ${getLowestPrice("west-east-tour-combination").toLocaleString("id-ID")}` },
         ],
@@ -667,7 +667,7 @@ export const products = [
             {
                 id: 4,
                 title: "Is lunch included?",
-                desc: "Lunch is usually at personal expense unless stated otherwise in your booking details."
+                desc: "Yes, an Indonesian lunch at a local island restaurant is included in the package."
             },
             {
                 id: 5,
@@ -704,9 +704,9 @@ export const products = [
         ],
 
         tourDetailAbout: [
-            { icon: "clock", name: "Duration", title: "12 Hours (Approx.)" },
-            { icon: "activity", name: "Type", title: "Tour" },
-            { icon: "users", name: "Group Size", title: "15 Peoples" },
+            { icon: "clock", name: "Duration", title: "6–8 Hours" },
+            { icon: "activity", name: "Type", title: "Private Tour" },
+            { icon: "users", name: "Group Size", title: "Private (1–15 Pax)" },
             { icon: "globe", name: "Languages", title: "English" },
             { icon: "dollar", name: "Start Price", title: `From IDR ${getLowestPrice("snorkeling-at-manta-point").toLocaleString("id-ID")}` },
         ],
@@ -843,9 +843,9 @@ export const products = [
         ],
 
         tourDetailAbout: [
-            { icon: "clock", name: "Duration", title: "8 Hours (Approx.)" },
-            { icon: "activity", name: "Type", title: "Tour" },
-            { icon: "users", name: "Group Size", title: "15 Peoples" },
+            { icon: "clock", name: "Duration", title: "8–9 Hours" },
+            { icon: "activity", name: "Type", title: "Private Tour" },
+            { icon: "users", name: "Group Size", title: "Private (1–15 Pax)" },
             { icon: "globe", name: "Languages", title: "English" },
             { icon: "dollar", name: "Start Price", title: `From IDR ${getLowestPrice("private-nusa-lembongan-tour").toLocaleString("id-ID")}` },
         ],

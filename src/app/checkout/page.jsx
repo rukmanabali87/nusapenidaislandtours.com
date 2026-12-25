@@ -5,12 +5,23 @@ import { useSearchParams } from 'next/navigation';
 import { productPrices } from "@/app/data/price";
 import { HiChevronRight } from "react-icons/hi";
 import { FaWhatsapp } from "react-icons/fa";
+import { FiMapPin, FiClock, FiCheckCircle } from "react-icons/fi";
 
 import Navbar from "@/app/components/navbar";
 import Footer from '../components/footer';
 import Switcher from '../components/switcher';
 
-// Komponen Utama Checkout
+const USD_RATE = 16000;
+
+const PICKUP_AREAS = [
+    { label: "Seminyak / Legian / Kuta (Pick-up ~06:30 – 07:00 AM)", window: "06:30 - 07:00 AM" },
+    { label: "Canggu / Pererenan (Pick-up ~06:15 – 06:45 AM)", window: "06:15 - 06:45 AM" },
+    { label: "Sanur / Denpasar (Pick-up ~07:15 – 07:30 AM)", window: "07:15 - 07:30 AM" },
+    { label: "Ubud Central (Pick-up ~06:15 – 06:45 AM)", window: "06:15 - 06:45 AM" },
+    { label: "Nusa Dua / Jimbaran / Benoa (Pick-up ~06:15 – 06:45 AM)", window: "06:15 - 06:45 AM" },
+    { label: "Uluwatu / Other Area (Team will confirm exact time & surcharge if any)", window: "06:00 - 06:30 AM (To Be Confirmed)" },
+];
+
 function CheckoutContent() {    
     const searchParams = useSearchParams();
     
@@ -18,11 +29,13 @@ function CheckoutContent() {
     const slug = searchParams.get('slug');
     const pax = Number(searchParams.get('pax')) || 1;
     const type = searchParams.get('type') || '';
-    const method = searchParams.get('method') || 'xendit'; // Default ke xendit jika kosong
+    const method = searchParams.get('method') || 'xendit';
     const dateQuery = searchParams.get('date');
     const date = dateQuery ? new Date(dateQuery).toLocaleDateString('en-US', {
         weekday: 'long', year: 'numeric', month: 'short', day: 'numeric'
     }) : '-';
+
+    const isWithoutTransfer = type.toLowerCase().includes('without');
 
     // 2. Hitung Ulang Harga Demi Keamanan
     let unitPrice = 0;
@@ -36,44 +49,64 @@ function CheckoutContent() {
         }
     }
     const totalPrice = unitPrice * pax;
+    const approxTotalUsd = Math.round(totalPrice / USD_RATE);
 
     // 3. State untuk Form Pengguna
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [phone, setPhone] = useState("");
     const [nationality, setNationality] = useState("");
-    const [pickupTime, setPickupTime] = useState("");
+    const [selectedAreaIndex, setSelectedAreaIndex] = useState(0);
     const [pickupPoint, setPickupPoint] = useState("");
     const [note, setNote] = useState("");
+    const [formError, setFormError] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
     
-    // Rapikan slug jadi Judul
     const formattedTitle = slug 
         ? slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ') 
         : 'Tour';
 
+    const chosenArea = PICKUP_AREAS[selectedAreaIndex] || PICKUP_AREAS[0];
+    const effectivePickupTime = isWithoutTransfer
+        ? "07:45 AM (Meet at Sanur Harbor Office)"
+        : chosenArea.window;
+    const effectivePickupPoint = isWithoutTransfer
+        ? "Sanur Harbor Check-In Office (Jl. Pantai Matahari Terbit)"
+        : `${pickupPoint.trim()} (${chosenArea.label.split(' (')[0]})`;
+
+    const validateForm = () => {
+        if (!name.trim() || !email.trim() || !phone.trim() || !nationality.trim()) {
+            setFormError("Please fill in your name, email, WhatsApp number, and nationality.");
+            return false;
+        }
+        if (!isWithoutTransfer && !pickupPoint.trim()) {
+            setFormError("Please enter your Bali hotel or villa name so our driver can pick you up.");
+            return false;
+        }
+        setFormError("");
+        return true;
+    };
+
     // 4. API Pembayaran Xendit (Online Payment)
     const handleCheckout = async () => {
-        if (!name || !email || !phone || !nationality || !pickupTime) {
-            alert("Please fill in all contact information first!");
-            return;
-        }
+        if (!validateForm()) return;
+        setIsSubmitting(true);
 
         const orderData = {
             id: `${slug}-${type}`.replace(/[^a-zA-Z0-9]/g, '-').substring(0, 30), 
             productName: `${formattedTitle} (${type})`.substring(0, 48), 
             price: unitPrice, 
             quantity: pax,      
-            customerName: name,
-            email: email,
-            phone: phone,
-            nationality: nationality,
+            customerName: name.trim(),
+            email: email.trim(),
+            phone: phone.trim(),
+            nationality: nationality.trim(),
             date: date,
-            pickupTime: pickupTime,
-            pickupPoint: pickupPoint,
-            note: note
+            pickupTime: effectivePickupTime,
+            pickupPoint: effectivePickupPoint,
+            note: note.trim()
         };
 
-        // SIMPAN DATA KE LOCAL STORAGE SEBELUM KE XENDIT
         localStorage.setItem('rukmanaPendingOrder', JSON.stringify(orderData));
 
         try {
@@ -87,46 +120,38 @@ function CheckoutContent() {
             if (data.invoiceUrl) {
                 window.location.href = data.invoiceUrl; 
             } else {
-                alert("Failed to process payment. Please try again later.");
-                console.error("Xendit Error:", data);
+                setFormError("Failed to create payment link. Please try Pay on the Spot via WhatsApp or try again.");
+                setIsSubmitting(false);
             }
         } catch (error) {
-            console.error("Terjadi kesalahan:", error);
-            alert("A network error occurred. Please check your connection and try again.");
+            console.error("Checkout error:", error);
+            setFormError("A network error occurred. Please check your connection and try again.");
+            setIsSubmitting(false);
         }
     };
 
     // 5. Alur Pay on the Spot (Direct ke WhatsApp Admin)
     const handleWhatsAppCheckout = () => {
-        if (!name || !email || !phone || !nationality || !pickupTime) {
-            alert("Please fill in all contact information first!");
-            return;
-        }
+        if (!validateForm()) return;
 
-        // Susun teks pesan WhatsApp yang rapi dan profesional
         const message = `*NEW BOOKING (PAY ON THE SPOT)*\n\n` +
-            `*Tour Package:* ${formattedTitle} (${type})\n` +
+            `*Tour Package:* ${formattedTitle}\n` +
+            `*Option:* ${isWithoutTransfer ? "Meet at Sanur Harbor (Without Hotel Transfer)" : "With Bali Hotel Pick-Up & Drop-Off"}\n` +
             `*Date:* ${date}\n` +
-            `*Pickup Time:* ${pickupTime}\n` +
-            `*Travelers:* ${pax} Person(s)\n` +
-            `*Total Price:* Rp ${totalPrice.toLocaleString("id-ID")}\n\n` +
-            `*CUSTOMER DETAILS*\n` +
-            `- Name: ${name}\n` +
-            `- Email: ${email}\n` +
-            `- WhatsApp: ${phone}\n` +
-            `- Nationality: ${nationality}\n` +
-            `- Pickup Point: ${pickupPoint || '-'}\n` +
-            `- Note: ${note || '-'}\n\n` +
-            `_I would like to book this tour with Pay on the Spot payment method._`;
+            `*Schedule / Pick-Up Window:* ${effectivePickupTime}\n` +
+            `*Travelers:* ${pax} Person(s) (Private Tour)\n` +
+            `*Total Price:* Rp ${totalPrice.toLocaleString("id-ID")} (~USD $${approxTotalUsd})\n\n` +
+            `*GUEST DETAILS*\n` +
+            `- Name: ${name.trim()}\n` +
+            `- Email: ${email.trim()}\n` +
+            `- WhatsApp: ${phone.trim()}\n` +
+            `- Nationality: ${nationality.trim()}\n` +
+            `- Meeting / Hotel Location: ${effectivePickupPoint}\n` +
+            `- Special Requests: ${note.trim() || '-'}\n\n` +
+            `_Hi! I would like to confirm this booking with the Pay on the Spot option._`;
 
-        // Nomor WhatsApp Admin Rukmana Bali Tour (Ganti dengan nomor admin Anda jika perlu)
         const adminWhatsApp = "6282233083081"; 
-        
-        // Encode pesan ke format URL
-        const encodedMessage = encodeURIComponent(message);
-        const waUrl = `https://wa.me/${adminWhatsApp}?text=${encodedMessage}`;
-
-        // Buka WhatsApp di tab baru
+        const waUrl = `https://wa.me/${adminWhatsApp}?text=${encodeURIComponent(message)}`;
         window.open(waUrl, '_blank');
     };
 
@@ -137,7 +162,12 @@ function CheckoutContent() {
             <section className="relative table w-full py-20 lg:py-24 bg-darkblue">
                 <div className="container relative">
                     <div className="grid grid-cols-1 text-center mt-10">
-                        <h3 className="text-3xl leading-normal font-bold text-white">Checkout Your Booking</h3>
+                        <h3 className="text-3xl leading-normal font-bold text-white">Complete Your Booking</h3>
+                        <p className="text-white/80 text-sm mt-2">
+                            {method === 'whatsapp'
+                                ? "No upfront payment required — reserve in 1 minute and pay on the day of your tour."
+                                : "Instant online reservation with official e-voucher confirmation."}
+                        </p>
                     </div>
                 </div>
                 
@@ -150,60 +180,98 @@ function CheckoutContent() {
                 </div>
             </section>
             
-            <section className="relative md:py-32 py-24 bg-gray-50 dark:bg-slate-800 min-h-screen">
+            <section className="relative md:py-24 py-16 bg-gray-50 dark:bg-slate-800 min-h-screen">
                 <div className="container relative mx-auto px-4">
                     <div className="grid md:grid-cols-12 grid-cols-1 gap-6">
                         
                         {/* BAGIAN KIRI: Form Data Diri */}
                         <div className="lg:col-span-8 md:col-span-7">
-                            <div className="p-6 rounded-md shadow dark:shadow-gray-700 bg-white dark:bg-slate-900 border-t-4 border-primary">
-                                <h3 className="text-2xl leading-normal font-semibold mb-6">Contact Information</h3>
+                            <div className="p-6 rounded-xl shadow dark:shadow-gray-700 bg-white dark:bg-slate-900 border-t-4 border-primary">
+                                <h3 className="text-2xl leading-normal font-semibold mb-2">Guest & Pick-Up Details</h3>
+                                <p className="text-slate-400 text-sm mb-6">
+                                    We use your WhatsApp & email to send your fast boat boarding pass and driver contact details.
+                                </p>
+
+                                {formError && (
+                                    <div className="mb-5 p-3.5 rounded-md bg-red-50 border border-red-200 text-red-700 text-sm font-medium">
+                                        {formError}
+                                    </div>
+                                )}
                                 
-                                <div className="grid grid-cols-1 gap-5">
+                                <div className="grid md:grid-cols-2 grid-cols-1 gap-5">
                                     <div>
-                                        <label className="font-semibold">Full Name <span className="text-red-500">*</span></label>
-                                        <input type="text" className="w-full mt-2 py-2 px-3 h-10 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded outline-none border border-gray-100 dark:border-gray-800 focus:ring-0" 
-                                            placeholder="Your Name" value={name} onChange={(e) => setName(e.target.value)} required />
+                                        <label className="font-semibold text-sm">Full Name <span className="text-red-500">*</span></label>
+                                        <input type="text" className="w-full mt-1.5 py-2 px-3 h-10 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded-md outline-none border border-gray-200 dark:border-gray-700 focus:border-primary" 
+                                            placeholder="e.g. Sarah Jenkins" value={name} onChange={(e) => setName(e.target.value)} required />
                                     </div>
                                     
                                     <div>
-                                        <label className="font-semibold">Email Address <span className="text-red-500">*</span></label>
-                                        <input type="email" className="w-full mt-2 py-2 px-3 h-10 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded outline-none border border-gray-100 dark:border-gray-800 focus:ring-0" 
-                                            placeholder="youremail@gmail.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                                        <label className="font-semibold text-sm">Nationality <span className="text-red-500">*</span></label>
+                                        <input type="text" className="w-full mt-1.5 py-2 px-3 h-10 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded-md outline-none border border-gray-200 dark:border-gray-700 focus:border-primary" 
+                                            placeholder="e.g. Australia / UK / USA" value={nationality} onChange={(e) => setNationality(e.target.value)} required />
                                     </div>
 
                                     <div>
-                                        <label className="font-semibold">WhatsApp Number <span className="text-red-500">*</span></label>
-                                        <input type="text" className="w-full mt-2 py-2 px-3 h-10 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded outline-none border border-gray-100 dark:border-gray-800 focus:ring-0" 
-                                            placeholder="+62 8..." value={phone} onChange={(e) => setPhone(e.target.value)} required />
+                                        <label className="font-semibold text-sm">WhatsApp Number (with Country Code) <span className="text-red-500">*</span></label>
+                                        <input type="tel" className="w-full mt-1.5 py-2 px-3 h-10 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded-md outline-none border border-gray-200 dark:border-gray-700 focus:border-primary" 
+                                            placeholder="e.g. +61 412 345 678" value={phone} onChange={(e) => setPhone(e.target.value)} required />
                                     </div>
 
                                     <div>
-                                        <label className="font-semibold">Nationality <span className="text-red-500">*</span></label>
-                                        <input type="text" className="w-full mt-2 py-2 px-3 h-10 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded outline-none border border-gray-100 dark:border-gray-800 focus:ring-0" 
-                                            placeholder="Your Nationality" value={nationality} onChange={(e) => setNationality(e.target.value)} required />
+                                        <label className="font-semibold text-sm">Email Address <span className="text-red-500">*</span></label>
+                                        <input type="email" className="w-full mt-1.5 py-2 px-3 h-10 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded-md outline-none border border-gray-200 dark:border-gray-700 focus:border-primary" 
+                                            placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
                                     </div>
 
-                                    <div>
-                                        <label className="font-semibold">Pickup Time <span className="text-red-500">*</span></label>
-                                        <input type="time" className="w-full mt-2 py-2 px-3 h-10 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded outline-none border border-gray-100 dark:border-gray-800 focus:ring-0" 
-                                            placeholder="08.00 AM" value={pickupTime} onChange={(e) => setPickupTime(e.target.value)} required />
-                                    </div>
+                                    {isWithoutTransfer ? (
+                                        <div className="md:col-span-2 p-4 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+                                            <div className="flex items-start gap-3">
+                                                <FiMapPin className="size-5 text-emerald-600 shrink-0 mt-0.5" />
+                                                <div>
+                                                    <h6 className="font-semibold text-emerald-900 dark:text-emerald-200 text-sm">
+                                                        Meeting Point: Sanur Harbor Check-In Office (07:45 AM)
+                                                    </h6>
+                                                    <p className="text-xs text-emerald-800/80 dark:text-emerald-300/80 mt-1 leading-relaxed">
+                                                        Address: Jl. Pantai Matahari Terbit, Sanur Kaja, Denpasar. Our staff will send the exact Google Maps pin to your WhatsApp right after booking.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ) : (
+                                        <>
+                                            <div className="md:col-span-2">
+                                                <label className="font-semibold text-sm">Your Bali Area (Estimated Pick-Up Time) <span className="text-red-500">*</span></label>
+                                                <select
+                                                    className="w-full mt-1.5 py-2 px-3 h-10 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded-md outline-none border border-gray-200 dark:border-gray-700 focus:border-primary text-sm"
+                                                    value={selectedAreaIndex}
+                                                    onChange={(e) => setSelectedAreaIndex(Number(e.target.value))}
+                                                >
+                                                    {PICKUP_AREAS.map((area, idx) => (
+                                                        <option key={idx} value={idx}>{area.label}</option>
+                                                    ))}
+                                                </select>
+                                                <p className="text-xs text-slate-400 mt-1 flex items-center gap-1">
+                                                    <FiClock className="size-3.5 text-primary" />
+                                                    <span>Exact morning lobby pick-up time will be reconfirmed via WhatsApp the evening before your trip.</span>
+                                                </p>
+                                            </div>
 
-                                    <div>
-                                        <label className="font-semibold">Pickup Point </label>
-                                        <input type="text" className="w-full mt-2 py-2 px-3 h-10 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded outline-none border border-gray-100 dark:border-gray-800 focus:ring-0" 
-                                            placeholder="Your Hotel Name" value={pickupPoint} onChange={(e) => setPickupPoint(e.target.value)}/>
-                                    </div>
+                                            <div className="md:col-span-2">
+                                                <label className="font-semibold text-sm">Hotel or Villa Name & Address <span className="text-red-500">*</span></label>
+                                                <input type="text" className="w-full mt-1.5 py-2 px-3 h-10 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded-md outline-none border border-gray-200 dark:border-gray-700 focus:border-primary" 
+                                                    placeholder="e.g. The Haven Bali Seminyak (Room 204)" value={pickupPoint} onChange={(e) => setPickupPoint(e.target.value)} required />
+                                            </div>
+                                        </>
+                                    )}
 
-                                    <div>
-                                        <label className="font-semibold">Note</label>
+                                    <div className="md:col-span-2">
+                                        <label className="font-semibold text-sm">Special Requests / Dietary Notes (Optional)</label>
                                         <textarea 
-                                            className="w-full mt-2 py-2 px-3 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded outline-none border border-gray-100 dark:border-gray-800 focus:ring-0" 
-                                            placeholder="Additional notes or requests..." 
+                                            className="w-full mt-1.5 py-2 px-3 bg-transparent dark:bg-slate-900 dark:text-slate-200 rounded-md outline-none border border-gray-200 dark:border-gray-700 focus:border-primary text-sm" 
+                                            placeholder="e.g. Vegetarian lunch, child seat request, or flight schedule..." 
                                             value={note} 
                                             onChange={(e) => setNote(e.target.value)}
-                                            rows="4" 
+                                            rows="3" 
                                         ></textarea>
                                     </div>
                                 </div>
@@ -212,55 +280,71 @@ function CheckoutContent() {
 
                         {/* BAGIAN KANAN: Order Summary */}
                         <div className="lg:col-span-4 md:col-span-5">
-                            <div className="p-6 rounded-md shadow dark:shadow-gray-700 bg-white dark:bg-slate-900 sticky top-28">
-                                <h3 className="text-xl text-center leading-normal font-semibold mb-6">Booking Summary</h3>
+                            <div className="p-6 rounded-xl shadow dark:shadow-gray-700 bg-white dark:bg-slate-900 sticky top-28 border border-slate-100 dark:border-slate-800">
+                                <h3 className="text-xl text-center leading-normal font-semibold mb-5">Booking Summary</h3>
                                 
-                                <div className="flex justify-between items-start mb-3 border-b dark:border-gray-800 pb-3">
-                                    <span className="text-slate-400 w-1/3">Tour:</span>
-                                    <span className="font-medium text-right w-2/3">{formattedTitle}</span>
-                                </div>
-                                <div className="flex justify-between items-center mb-3">
-                                    <span className="text-slate-400">Date:</span>
-                                    <span className="font-medium">{date}</span>
-                                </div>
-                                <div className="flex justify-between items-center mb-3">
-                                    <span className="text-slate-400">Option:</span>
-                                    <span className="font-medium text-right">{type}</span>
-                                </div>
-                                <div className="flex justify-between items-center mb-3">
-                                    <span className="text-slate-400">Traveler:</span>
-                                    <span className="font-medium">{pax} Person(s)</span>
+                                <div className="space-y-3 text-sm">
+                                    <div className="flex justify-between items-start border-b dark:border-gray-800 pb-3">
+                                        <span className="text-slate-400 w-1/3">Tour:</span>
+                                        <span className="font-semibold text-right w-2/3">{formattedTitle}</span>
+                                    </div>
+                                    <div className="flex justify-between items-center">
+                                        <span className="text-slate-400">Date:</span>
+                                        <span className="font-medium">{date}</span>
+                                    </div>
+                                    <div className="flex justify-between items-start">
+                                        <span className="text-slate-400 w-1/3">Transfer:</span>
+                                        <span className="font-medium text-right w-2/3">
+                                            {isWithoutTransfer ? "Meet at Sanur Harbor" : "With Bali Hotel Pick-Up"}
+                                        </span>
+                                    </div>
+                                    <div className="flex justify-between items-center">
+                                        <span className="text-slate-400">Schedule:</span>
+                                        <span className="font-medium text-right">{effectivePickupTime}</span>
+                                    </div>
+                                    <div className="flex justify-between items-center">
+                                        <span className="text-slate-400">Guests:</span>
+                                        <span className="font-medium">{pax} {pax === 1 ? 'Person' : 'People'} (Private)</span>
+                                    </div>
                                 </div>
 
-                                <div className="border-t dark:border-gray-800 pt-4 mt-6">
-                                    <div className="flex justify-between items-center text-lg mb-6">
-                                        <span className="font-semibold">Total Price:</span>
+                                <div className="border-t dark:border-gray-800 pt-4 mt-5">
+                                    <div className="flex justify-between items-baseline mb-1">
+                                        <span className="font-semibold text-base">Total Price:</span>
                                         <span className="font-bold text-primary text-xl">Rp {totalPrice.toLocaleString("id-ID")}</span>
                                     </div>
+                                    <p className="text-right text-xs text-slate-400 mb-5">
+                                        Approx. ~USD ${approxTotalUsd} (Rp {unitPrice.toLocaleString("id-ID")} / person)
+                                    </p>
 
-                                    {/* Tombol Dinamis Berdasarkan Metode yang Dipilih */}
                                     {method === 'whatsapp' ? (
                                         <button 
                                             onClick={handleWhatsAppCheckout} 
-                                            className="py-2.5 px-5 inline-flex items-center justify-center gap-2 tracking-wide align-middle duration-500 text-base text-center bg-emerald-600 hover:bg-emerald-700 text-white rounded-md w-full font-medium"
+                                            className="py-3 px-5 inline-flex items-center justify-center gap-2 tracking-wide align-middle duration-300 text-base text-center bg-emerald-600 hover:bg-emerald-700 text-white rounded-md w-full font-semibold shadow-sm cursor-pointer"
                                         >
                                             <FaWhatsapp className="w-5 h-5" />
-                                            Send Booking to WhatsApp
+                                            Confirm via WhatsApp (Pay on Spot)
                                         </button>
                                     ) : (
                                         <button 
-                                            onClick={handleCheckout} 
-                                            className="py-2.5 px-5 inline-block tracking-wide align-middle duration-500 text-base text-center bg-primary hover:bg-primary/80 text-white rounded-md w-full font-medium"
+                                            onClick={handleCheckout}
+                                            disabled={isSubmitting}
+                                            className="py-3 px-5 inline-block tracking-wide align-middle duration-300 text-base text-center bg-primary hover:bg-primary/90 text-white rounded-md w-full font-semibold disabled:opacity-60 cursor-pointer"
                                         >
-                                            Pay Now (Online Payment)
+                                            {isSubmitting ? "Redirecting to Secure Payment..." : "Pay Online Now"}
                                         </button>
                                     )}
 
-                                    <p className="text-xs text-center text-slate-400 mt-3">
-                                        {method === 'whatsapp' 
-                                            ? "You will be redirected to WhatsApp to confirm your booking." 
-                                            : "Secure payment powered by Xendit."}
-                                    </p>
+                                    <div className="mt-4 space-y-1.5 text-xs text-slate-400">
+                                        <p className="flex items-center justify-center gap-1.5">
+                                            <FiCheckCircle className="text-emerald-600 shrink-0 size-3.5" />
+                                            <span>
+                                                {method === 'whatsapp' 
+                                                    ? "No upfront charge • Pay on tour day" 
+                                                    : "Secure online payment powered by Xendit"}
+                                            </span>
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -274,10 +358,9 @@ function CheckoutContent() {
     )
 }
 
-// Wrapper Next.js
 export default function CheckoutPage() {
     return (
-        <Suspense fallback={<div className="text-center mt-32 text-xl font-bold">Memuat Rincian...</div>}>
+        <Suspense fallback={<div className="text-center mt-32 text-xl font-bold">Loading booking details...</div>}>
             <CheckoutContent />
         </Suspense>
     );
