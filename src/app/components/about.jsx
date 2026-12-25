@@ -3,9 +3,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-import {FiUsers,FiGlobe} from 'react-icons/fi'
-
-import CountUp from 'react-countup';
+import { FiUsers, FiAward } from 'react-icons/fi';
 
 export default function About(){
     return(
@@ -13,26 +11,33 @@ export default function About(){
             <div className="grid md:grid-cols-12 grid-cols-1 items-center gap-6 relative">
                 <div className="md:col-span-5">
                     <div className="relative">
-                        <Image src='/images/kelingking-viewpoint.jpg' width={0} height={0} sizes="100vw" style={{width:'90%', height:'auto'}} className="mx-auto rounded-3xl shadow dark:shadow-gray-700 w-[90%]" alt=""/>
-                        
+                        <Image
+                            src='/images/kelingking-viewpoint.jpg'
+                            width={0}
+                            height={0}
+                            sizes="100vw"
+                            style={{width:'90%', height:'auto'}}
+                            className="mx-auto rounded-3xl shadow dark:shadow-gray-700 w-[90%]"
+                            alt="Kelingking Beach Viewpoint Nusa Penida"
+                        />
 
                         <div className="absolute flex items-center bottom-16 md:-start-10 -start-5 p-4 rounded-lg shadow-md dark:shadow-gray-800 bg-white dark:bg-slate-900 w-56 m-3">
                             <div className="flex items-center justify-center h-[65px] min-w-[65px] bg-primary/5 text-primary text-center rounded-xl me-3">
                                 <FiUsers className="size-6"></FiUsers>
                             </div>
                             <div className="flex-1">
-                                <span className="text-slate-400">Visitor</span>
-                                <p className="text-xl font-bold"><CountUp className="counter-value" start={0} end={4589}/></p>
+                                <span className="text-slate-400 text-sm">Happy Guests</span>
+                                <p className="text-xl font-bold">4,500+</p>
                             </div>
                         </div>
 
                         <div className="absolute flex items-center top-16 md:-end-10 -end-5 p-4 rounded-lg shadow-md dark:shadow-gray-800 bg-white dark:bg-slate-900 w-60 m-3">
-                            <div className="flex items-center justify-center h-[65px] min-w-[65px] bg-primary/5 text-primary text-center rounded-xl me-3">
-                                <FiGlobe className="size-6"></FiGlobe>
+                            <div className="flex items-center justify-center h-[65px] min-w-[65px] bg-emerald-500/10 text-emerald-600 text-center rounded-xl me-3">
+                                <FiAward className="size-6"></FiAward>
                             </div>
                             <div className="flex-1">
-                                <span className="text-slate-400">Travel Packages</span>
-                                <p className="text-xl font-bold"><CountUp className="counter-value" start={0} end={50}/>+</p>
+                                <span className="text-slate-400 text-sm">TripAdvisor</span>
+                                <p className="text-xl font-bold">4.8 ★ Rated</p>
                             </div>
                         </div>
                     </div>
@@ -42,9 +47,13 @@ export default function About(){
                     <div className="lg:ms-8">
                         <h3 className="mb-6 md:text-3xl text-2xl md:leading-normal leading-normal font-semibold">Nusa Penida Island Tours</h3>
 
-                        <p className="text-slate-400 max-w-xl mb-6">Discover the hidden gems of Nusa Penida with our curated day tours. Whether you’re seeking pristine beaches, breathtaking cliffs, or cultural experiences, we make every trip unforgettable. Join over 4,500 happy travelers and explore more than 50 travel packages tailored for every adventurer. Book your adventure today and experience the magic of Nusa Penida like never before.</p>
+                        <p className="text-slate-400 max-w-xl mb-6">
+                            Discover the best of Nusa Penida with a licensed local operator (PT. Rejeki Utama Kencana) with offices right at Sanur Harbor and on Nusa Penida Island. Enjoy private air-conditioned transport, experienced local driver-guides who know the best photo spots, transparent pricing, and flexible Pay on the Spot options.
+                        </p>
 
-                        <Link href="" className="py-2 px-5 inline-block tracking-wide align-middle duration-500 text-base text-center bg-primary text-white rounded-md">Read More <i className="mdi mdi-chevron-right align-middle ms-0.5"></i></Link>
+                        <Link href="/packages" className="py-2.5 px-5 inline-block tracking-wide align-middle duration-500 text-base text-center bg-primary hover:bg-primary/90 text-white rounded-md font-medium">
+                            Explore Tour Packages <i className="mdi mdi-chevron-right align-middle ms-0.5"></i>
+                        </Link>
                     </div>
                 </div>
 

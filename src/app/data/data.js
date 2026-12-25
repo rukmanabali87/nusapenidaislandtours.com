@@ -1002,42 +1002,50 @@ export const packages = [
 
 ]
 
+export const TRIPADVISOR_REVIEW_URL = 'https://www.tripadvisor.com/AttractionProductReview-g297701-d16661371-Nusa_Penida_All_Inclusive_Day_Trip-Ubud_Gianyar_Regency_Bali.html';
+
 export const ClientData = [
     {
         image: '/images/client/01.jpg',
-        desc: '" Amazing trip and the smirking excursions were the best. Saw alot and def would recommends this tour to everyone. "',
-        name: 'Calvin Carlo',
-        possition: 'Traveler'
+        initials: 'PF',
+        desc: '"We did several different things. Snorkeled in a few spots, swam with manta rays VERY close, and turtles. Toured the island and stopped at a few beautiful spots. Kogak was our driver and he was awesome. Komang picked us up in Bali and was equally awesome. Both made the experience very easy and fun."',
+        name: 'Peter F.',
+        possition: '5.0 ★ TripAdvisor Review • Aug 2026'
     },
     {
         image: '/images/client/02.jpg',
-        desc: '" Great day out with the boat trip and sight seeing, we saw manta rays and had an excellent experience snorkelling with the fish. Really good service by Putra - couldn’t recommend him enough. "',
-        name: 'Christa Smith',
-        possition: 'Traveler'
+        initials: 'AN',
+        desc: '"We had an amazing time on this Nusa Penida tour! Everything was well organized from pickup to the ferry and throughout the entire day. Our guide, Rai, was incredibly friendly, took fantastic photos for us, and made sure we were comfortable the entire trip. Highly recommend booking this tour!"',
+        name: 'Abdullah N.',
+        possition: '5.0 ★ TripAdvisor Review'
     },
     {
         image: '/images/client/03.jpg',
-        desc: '" The guide was very punctual, yet provided ample amount of time to see the places. Very satisfying experience within 12 hours. "',
-        name: 'Jemina CLone',
-        possition: 'Traveler'
+        initials: 'JW',
+        desc: '"Great day out with the boat trip and sightseeing, we saw manta rays and had an excellent experience snorkelling with the fish. Really good service by Putra - couldn’t recommend him enough."',
+        name: 'Joseph W.',
+        possition: '5.0 ★ TripAdvisor Review • Jul 2026'
     },
     {
         image: '/images/client/04.jpg',
-        desc: '" Really amazing view and unique experience. Our tour guide Cappuccino is really experienced and always helps us find the best spot for photo taking. The view is incredible and the food is quite good too. Definitely worth to visit! "',
-        name: 'Smith Vodka',
-        possition: 'Traveler'
+        initials: 'MC',
+        desc: '"Ketut Putra Sudarma Yasa and Mangku Su Team did a good job of showing us around, they navigated us through the crowd and were on time with everything."',
+        name: 'Manasa C.',
+        possition: '5.0 ★ TripAdvisor Review • Aug 2026'
     },
     {
         image: '/images/client/05.jpg',
-        desc: '" The person service we received during this adventure was amazing! Moncoon was so knowledgeable and stayed with us during this entire journey. "',
-        name: 'Cristino Murfi',
-        possition: 'Traveler'
+        initials: 'SR',
+        desc: '"The guide was very punctual, yet provided ample amount of time to see the places. Very satisfying experience within 12 hours."',
+        name: 'Satyabrata R.',
+        possition: '5.0 ★ TripAdvisor Review • Jul 2026'
     },
     {
         image: '/images/client/06.jpg',
-        desc: '" Fantastic trip, guide was brilliant and talked to us throughout. Guide took us to specific spots for photo opportunities! Penida was beautiful! Lunch was very good. "',
-        name: 'Cristino Murfi',
-        possition: 'Traveler'
+        initials: 'KM',
+        desc: '"Had a great tour with a great guide Tude. Adapted the tour to maximise places visited and was very knowledgeable about the places we visited."',
+        name: 'Karl M.',
+        possition: '5.0 ★ TripAdvisor Review'
     },
 ]
 

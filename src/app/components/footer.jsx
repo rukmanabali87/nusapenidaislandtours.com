@@ -15,17 +15,16 @@ export default function Footer() {
             <div className="py-[60px] px-0">
               <div className="grid md:grid-cols-12 grid-cols-1 gap-6">
                 <div className="lg:col-span-3 md:col-span-12">
-                  <Link href="#" className="text-[22px] focus:outline-none">
+                  <Link href="/" className="text-[22px] focus:outline-none">
                     <Image
                       src="/images/logo-nusa-penida-light.png"
                       width={133}
                       height={28}
-                      alt=""
+                      alt="Nusa Penida Island Tours"
                     />
                   </Link>
-                  <p className="mt-6 text-gray-300">
-                    Planning for a trip? We will organize your trip with the
-                    best places and within best
+                  <p className="mt-6 text-gray-300 text-sm leading-relaxed">
+                    Planning a trip to Nusa Penida? Licensed local operator with offices at Sanur Harbor & Nusa Penida — transparent pricing and comfortable private tours.
                   </p>
                   <ul className="list-none mt-6 space-x-1">
                     {footerSocial.map((item, index) => {
@@ -35,12 +34,10 @@ export default function Footer() {
                           <Link
                             href={item.link}
                             target="_blank"
+                            rel="noopener noreferrer"
                             className="size-8 inline-flex items-center justify-center tracking-wide align-middle text-base border border-gray-800 dark:border-slate-800 rounded-md hover:bg-primary hover:text-white text-slate-300"
                           >
-                            <Icon
-                              className="size-4 align-middle"
-                              title="Buy Now"
-                            ></Icon>
+                            <Icon className="size-4 align-middle" />
                           </Link>
                         </li>
                       );
