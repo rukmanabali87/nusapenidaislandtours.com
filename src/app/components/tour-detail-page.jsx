@@ -66,9 +66,16 @@ export default function TourDetailPage({ data }) {
 
             <div className="container relative">
                 <div className="grid grid-cols-1 pb-6 text-center mt-10">
-                    <div className="inline-flex items-center justify-center gap-1.5 mx-auto mb-3 px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-semibold backdrop-blur-xs">
-                        <FiShield className="size-3.5" />
-                        <span>100% Private Tour • Full Insurance & Island Tax Included</span>
+                    <div className="flex flex-wrap items-center justify-center gap-2 mx-auto mb-3">
+                        {data.isBestSeller && (
+                            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-bold uppercase tracking-wide shadow">
+                                ★ {data.badge || "Best Seller"}
+                            </span>
+                        )}
+                        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-semibold backdrop-blur-xs">
+                            <FiShield className="size-3.5" />
+                            <span>100% Private Tour • Full Insurance & Island Tax Included</span>
+                        </span>
                     </div>
                     <h1 className="text-3xl md:text-4xl leading-normal tracking-wide font-bold text-white">
                         {productData.title}

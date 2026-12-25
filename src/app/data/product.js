@@ -1,21 +1,30 @@
 import { productPrices } from "./price";
 
-const getLowestPrice = (slug) => {
+export const USD_RATE = 16000;
+
+export const getLowestPrice = (slug) => {
     const productPriceData = productPrices[slug];
     if (!productPriceData) return 0;
 
     const firstPackageType = Object.values(productPriceData)[0];
-    
     const allPrices = Object.values(firstPackageType);
-    const lowestPrice = Math.min(...allPrices);
-    
-    return lowestPrice;
+    return Math.min(...allPrices);
 };
+
+export const getLowestPriceUsd = (slug) => {
+    const lowest = getLowestPrice(slug);
+    return lowest ? Math.round(lowest / USD_RATE) : 0;
+};
+
+const formatStartPrice = (slug) =>
+    `From IDR ${getLowestPrice(slug).toLocaleString("id-ID")} (~$${getLowestPriceUsd(slug)} USD)`;
 
 export const products = [
     {
         id: 1,
         slug: "west-nusa-penida-tour",
+        isBestSeller: true,
+        badge: "Best Seller",
 
         productData: {
         title: "West Nusa Penida Tour",
@@ -40,7 +49,7 @@ export const products = [
             { icon: "activity", name: "Type", title: "Private Tour" },
             { icon: "users", name: "Group Size", title: "Private (1–15 Pax)" },
             { icon: "globe", name: "Languages", title: "English" },
-            { icon: "dollar", name: "Start Price", title: `From IDR ${getLowestPrice("west-nusa-penida-tour").toLocaleString("id-ID")}` },
+            { icon: "dollar", name: "Start Price", title: formatStartPrice("west-nusa-penida-tour") },
         ],
 
         highlightsData: [
@@ -200,7 +209,7 @@ export const products = [
             { icon: "activity", name: "Type", title: "Private Tour" },
             { icon: "users", name: "Group Size", title: "Private (1–15 Pax)" },
             { icon: "globe", name: "Languages", title: "English" },
-            { icon: "dollar", name: "Start Price", title: `From IDR ${getLowestPrice("east-nusa-penida-tour").toLocaleString("id-ID")}` },
+            { icon: "dollar", name: "Start Price", title: formatStartPrice("east-nusa-penida-tour") },
         ],
 
         highlightsData: [
@@ -347,6 +356,8 @@ export const products = [
     {
         id: 3,
         slug: "west-nusa-penida-snorkeling-tour",
+        isBestSeller: true,
+        badge: "Best Seller",
 
         productData: {
         title: "West Nusa Penida + Snorkeling Tour",
@@ -371,7 +382,7 @@ export const products = [
             { icon: "activity", name: "Type", title: "Private Tour" },
             { icon: "users", name: "Group Size", title: "Private (1–15 Pax)" },
             { icon: "globe", name: "Languages", title: "English" },
-            { icon: "dollar", name: "Start Price", title: `From IDR ${getLowestPrice("west-nusa-penida-snorkeling-tour").toLocaleString("id-ID")}` },
+            { icon: "dollar", name: "Start Price", title: formatStartPrice("west-nusa-penida-snorkeling-tour") },
         ],
 
         highlightsData: [
@@ -536,7 +547,7 @@ export const products = [
             { icon: "activity", name: "Type", title: "Private Tour" },
             { icon: "users", name: "Group Size", title: "Private (1–15 Pax)" },
             { icon: "globe", name: "Languages", title: "English" },
-            { icon: "dollar", name: "Start Price", title: `From IDR ${getLowestPrice("west-east-tour-combination").toLocaleString("id-ID")}` },
+            { icon: "dollar", name: "Start Price", title: formatStartPrice("west-east-tour-combination") },
         ],
 
         highlightsData: [
@@ -707,7 +718,7 @@ export const products = [
             { icon: "activity", name: "Type", title: "Private Tour" },
             { icon: "users", name: "Group Size", title: "Private (1–15 Pax)" },
             { icon: "globe", name: "Languages", title: "English" },
-            { icon: "dollar", name: "Start Price", title: `From IDR ${getLowestPrice("snorkeling-at-manta-point").toLocaleString("id-ID")}` },
+            { icon: "dollar", name: "Start Price", title: formatStartPrice("snorkeling-at-manta-point") },
         ],
 
         highlightsData: [
@@ -845,7 +856,7 @@ export const products = [
             { icon: "activity", name: "Type", title: "Private Tour" },
             { icon: "users", name: "Group Size", title: "Private (1–15 Pax)" },
             { icon: "globe", name: "Languages", title: "English" },
-            { icon: "dollar", name: "Start Price", title: `From IDR ${getLowestPrice("private-nusa-lembongan-tour").toLocaleString("id-ID")}` },
+            { icon: "dollar", name: "Start Price", title: formatStartPrice("private-nusa-lembongan-tour") },
         ],
 
         highlightsData: [

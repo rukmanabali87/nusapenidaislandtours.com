@@ -4,11 +4,11 @@ import Link from "next/link";
 import Image from "next/image";
 import Navbar from "../components/navbar";
 import Search from "../components/search";
-import { products } from "../data/product";
+import { products, getLowestPrice, getLowestPriceUsd } from "../data/product";
 import { useSearchParams, useRouter } from "next/navigation";
 
 import { FiMapPin, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
-import { MdStar, MdArrowForward } from "react-icons/md";
+import { MdStar, MdArrowForward, MdLocalFireDepartment } from "react-icons/md";
 import { HiChevronRight } from "react-icons/hi";
 import Switcher from "../components/switcher";
 import Footer from "../components/footer";
@@ -20,15 +20,17 @@ export default function PackagesClient() {
     const q = (searchParams.get("q") || "").trim().toLowerCase();
     const city = (searchParams.get("city") || "").trim().toLowerCase();
 
-    const filteredTours = products.filter((item) => {
-        const matchesCity = !city || item.productData.place.toLowerCase().includes(city);
-        const matchesQuery =
-            !q ||
-            item.productData.title.toLowerCase().includes(q) ||
-            item.productData.desc1.toLowerCase().includes(q) ||
-            item.productData.place.toLowerCase().includes(q);
-        return matchesCity && matchesQuery;
-    });
+    const filteredTours = [...products]
+        .sort((a, b) => Number(Boolean(b.isBestSeller)) - Number(Boolean(a.isBestSeller)))
+        .filter((item) => {
+            const matchesCity = !city || item.productData.place.toLowerCase().includes(city);
+            const matchesQuery =
+                !q ||
+                item.productData.title.toLowerCase().includes(q) ||
+                item.productData.desc1.toLowerCase().includes(q) ||
+                item.productData.place.toLowerCase().includes(q);
+            return matchesCity && matchesQuery;
+        });
 
     const itemsPerPage = 6;
     const currentPage = Number(searchParams.get("page")) || 1;
@@ -89,61 +91,92 @@ export default function PackagesClient() {
                         </div>
                     ) : (
                         <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-6">
-                            {currentPackages.map((item, index) => (
-                                <div className="group rounded-md shadow dark:shadow-gray-700" key={index}>
-                                    <div className="relative overflow-hidden rounded-t-md shadow dark:shadow-gray-700 mx-3 mt-3">
-                                        <Link href={`/tours/${item.slug}`} className="block overflow-hidden">
-                                            {item.images?.[0]?.src && (
-                                                <Image
-                                                    src={item.images[0].src}
-                                                    alt={item.images[0].alt || item.productData.title}
-                                                    width={0}
-                                                    height={0}
-                                                    sizes="(max-width: 768px) 100vw, 33vw"
-                                                    style={{ width: "100%", height: "auto" }}
-                                                    className="scale-100 group-hover:scale-105 duration-500"
-                                                />
-                                            )}
-                                        </Link>
-                                    </div>
+                            {currentPackages.map((item) => {
+                                const lowestIdr = getLowestPrice(item.slug);
+                                const lowestUsd = getLowestPriceUsd(item.slug);
 
-                                    <div className="p-4">
-                                        <p className="flex items-center text-slate-400 font-medium mb-2">
-                                            <FiMapPin className="text-primary size-4 me-1" />
-                                            {item.productData.place}
-                                        </p>
+                                return (
+                                    <div
+                                        className={`group rounded-xl bg-white dark:bg-slate-900 transition duration-300 flex flex-col justify-between ${
+                                            item.isBestSeller
+                                                ? "shadow-md ring-2 ring-amber-400/80 dark:ring-amber-500/70"
+                                                : "shadow dark:shadow-gray-700 border border-slate-100 dark:border-slate-800"
+                                        }`}
+                                        key={item.id}
+                                    >
+                                        <div>
+                                            <div className="relative overflow-hidden rounded-t-lg shadow-xs mx-3 mt-3">
+                                                <Link href={`/tours/${item.slug}`} className="block overflow-hidden">
+                                                    {item.images?.[0]?.src && (
+                                                        <Image
+                                                            src={item.images[0].src}
+                                                            alt={item.images[0].alt || item.productData.title}
+                                                            width={0}
+                                                            height={0}
+                                                            sizes="(max-width: 768px) 100vw, 33vw"
+                                                            style={{ width: "100%", height: "auto" }}
+                                                            className="scale-100 group-hover:scale-105 duration-500"
+                                                        />
+                                                    )}
+                                                </Link>
 
-                                        <Link href={`/tours/${item.slug}`} className="text-lg font-medium hover:text-primary duration-500 ease-in-out">
-                                            {item.productData.title}
-                                        </Link>
+                                                {item.isBestSeller && (
+                                                    <div className="absolute top-3 start-3 z-10 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-bold uppercase tracking-wide shadow-md">
+                                                        <MdLocalFireDepartment className="size-4 shrink-0" />
+                                                        <span>{item.badge || "Best Seller"}</span>
+                                                    </div>
+                                                )}
+                                            </div>
 
-                                        <div className="flex items-center mt-2">
-                                            <span className="text-slate-400 text-sm">TripAdvisor:</span>
-                                            <ul className="flex items-center text-amber-400 list-none ms-2">
-                                                {[...Array(5)].map((_, i) => (
-                                                    <li key={i} className="inline-flex items-center">
-                                                        <MdStar className="text-lg" />
-                                                    </li>
-                                                ))}
-                                                <li className="text-black dark:text-white text-sm ms-1 font-medium">
-                                                    4.8
-                                                </li>
-                                            </ul>
+                                            <div className="p-4 pb-2">
+                                                <p className="flex items-center text-slate-400 text-sm font-medium mb-2">
+                                                    <FiMapPin className="text-primary size-4 me-1" />
+                                                    {item.productData.place}
+                                                </p>
+
+                                                <Link href={`/tours/${item.slug}`} className="text-lg font-semibold hover:text-primary duration-300 ease-in-out block">
+                                                    {item.productData.title}
+                                                </Link>
+
+                                                <div className="flex items-center mt-2">
+                                                    <span className="text-slate-400 text-sm">TripAdvisor:</span>
+                                                    <ul className="flex items-center text-amber-400 list-none ms-2">
+                                                        {[...Array(5)].map((_, i) => (
+                                                            <li key={i} className="inline-flex items-center">
+                                                                <MdStar className="text-lg" />
+                                                            </li>
+                                                        ))}
+                                                        <li className="text-slate-700 dark:text-slate-200 text-xs font-semibold ms-1">
+                                                            4.8 (Verified)
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
                                         </div>
 
-                                        <div className="mt-4 pt-4 flex justify-between items-center border-t border-slate-100 dark:border-gray-800">
-                                            <h5 className="text-lg font-semibold text-primary">
-                                                {item.tourDetailAbout.find((detail) => detail.name === "Start Price")?.title}
-                                            </h5>
+                                        <div className="p-4 pt-3 mt-2 flex justify-between items-end border-t border-slate-100 dark:border-gray-800">
+                                            <div>
+                                                <span className="block text-xs text-slate-400 font-medium">
+                                                    From (per person)
+                                                </span>
+                                                <div className="flex flex-wrap items-baseline gap-1.5 mt-0.5">
+                                                    <span className="text-lg font-bold text-primary">
+                                                        IDR {lowestIdr.toLocaleString("id-ID")}
+                                                    </span>
+                                                    <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                                                        ~USD ${lowestUsd}
+                                                    </span>
+                                                </div>
+                                            </div>
 
-                                            <Link href={`/tours/${item.slug}`} className="inline-flex items-center gap-1 text-slate-500 hover:text-primary font-medium text-sm">
-                                                Explore Now
-                                                <MdArrowForward size={18} />
+                                            <Link href={`/tours/${item.slug}`} className="inline-flex items-center gap-1 text-primary hover:underline font-semibold text-sm shrink-0">
+                                                <span>View Deal</span>
+                                                <MdArrowForward size={16} />
                                             </Link>
                                         </div>
                                     </div>
-                                </div>
-                            ))}
+                                );
+                            })}
                         </div>
                     )}
                 </div>
