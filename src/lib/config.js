@@ -5,8 +5,8 @@ export const SITE_URL = "https://www.nusapenidaislandtours.com";
 // Seluruh tampilan harga ~USD dan ~AUD di Home, Packages, Detail Tur,
 // Kalkulator Booking, Checkout, dan Meta Google akan otomatis ikut berubah.
 // ============================================================================
-export const USD_RATE = 16000; // 1 USD dalam Rupiah (IDR)
-export const AUD_RATE = 10300; // 1 AUD dalam Rupiah (IDR)
+export const USD_RATE = 18360; // 1 USD dalam Rupiah (IDR)
+export const AUD_RATE = 11900; // 1 AUD dalam Rupiah (IDR)
 
 export const toUsd = (idrAmount) => {
     const val = Number(idrAmount) || 0;
