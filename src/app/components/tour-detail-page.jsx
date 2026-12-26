@@ -14,6 +14,7 @@ import TourHighlights from "@/app/components/tour-highlights";
 import TourItinerary from "@/app/components/tour-itinerary";
 import TourInclusions from "@/app/components/tour-inclusions";
 import Client from "@/app/components/client";
+import RelatedTours from "@/app/components/related-tours";
 import BookingCard from "@/app/components/booking-card";
 import { productPrices } from "@/app/data/price";
 
@@ -171,14 +172,15 @@ export default function TourDetailPage({ data }) {
                         <h5 className="text-lg font-semibold">Questions & Answers:</h5>
                         <TourDetailFaq items={faqData} />
                     </div>
-
-                    <Client />
                     </div >
                     <div id="sidebar" className="lg:col-span-4 md:col-span-5 scroll-mt-24">
                         <BookingCard slug={slug} />
                     </div>
                 </div>
             </div>
+
+            <Client />
+            <RelatedTours currentSlug={slug} />
         </section>
 
         {/* Sticky Bottom Booking Bar for Mobile Visitors */}

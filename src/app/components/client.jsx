@@ -62,9 +62,9 @@ export default function Client() {
                                             {initials}
                                         </div>
                                         <h6 className="mt-2 font-semibold text-slate-900 dark:text-white">{item.name}</h6>
-                                        <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 text-xs font-medium">
-                                            <FiCheckCircle className="size-3" />
-                                            {item.possition}
+                                        <span className="inline-flex items-center justify-center gap-1 text-emerald-600 dark:text-emerald-400 text-xs font-medium">
+                                            <FiCheckCircle className="size-3 shrink-0" />
+                                            <span>{item.possition}</span>
                                         </span>
                                     </div>
                                 </div>
