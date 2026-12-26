@@ -1,6 +1,5 @@
 import { productPrices } from "./price";
-
-export const USD_RATE = 16000;
+import { toUsd } from "@/lib/config";
 
 export const getLowestPrice = (slug) => {
     const productPriceData = productPrices[slug];
@@ -11,10 +10,7 @@ export const getLowestPrice = (slug) => {
     return Math.min(...allPrices);
 };
 
-export const getLowestPriceUsd = (slug) => {
-    const lowest = getLowestPrice(slug);
-    return lowest ? Math.round(lowest / USD_RATE) : 0;
-};
+export const getLowestPriceUsd = (slug) => toUsd(getLowestPrice(slug));
 
 const formatStartPrice = (slug) =>
     `From IDR ${getLowestPrice(slug).toLocaleString("id-ID")} (~$${getLowestPriceUsd(slug)} USD)`;

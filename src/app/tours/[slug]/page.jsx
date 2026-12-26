@@ -2,9 +2,7 @@ import { products } from "@/app/data/product";
 import { productPrices } from "@/app/data/price";
 import TourDetailPage from "@/app/components/tour-detail-page";
 import { notFound } from "next/navigation";
-import { SITE_URL } from "@/lib/config";
-
-const USD_RATE = 16000;
+import { SITE_URL, toUsd } from "@/lib/config";
 
 const getPriceBounds = (slug) => {
     const data = productPrices[slug];
@@ -35,7 +33,7 @@ export async function generateMetadata({ params }) {
     }
 
     const { low } = getPriceBounds(tour.slug);
-    const approxUsd = Math.round(low / USD_RATE);
+    const approxUsd = toUsd(low);
     const adAlignedDesc = `Book ${tour.productData.title} from IDR ${low.toLocaleString("id-ID")} (~$${approxUsd}). Private AC car, round-trip Sanur fast boat, lunch, island tax & full travel insurance included. Pay on the spot!`;
 
     return {

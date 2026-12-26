@@ -7,10 +7,8 @@ import { FaWhatsapp } from "react-icons/fa";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { productPrices } from "@/app/data/price";
+import { toUsd, toAud } from "@/lib/config";
 import { trackBeginCheckout } from "@/lib/gtag";
-
-const USD_RATE = 16000;
-const AUD_RATE = 10300;
 
 const formatOptionLabel = (type) => {
     if (type === "Without Hotel Transfer") return "Meet at Sanur Harbor (No Transfer)";
@@ -48,9 +46,9 @@ export default function BookingCard({ price = 0, slug }) {
     
     const paxCount = traveler === '' ? 0 : traveler;
     const totalPrice = unitPrice * paxCount;
-    const approxUnitUsd = Math.round(unitPrice / USD_RATE);
-    const approxUnitAud = Math.round(unitPrice / AUD_RATE);
-    const approxTotalUsd = Math.round(totalPrice / USD_RATE);
+    const approxUnitUsd = toUsd(unitPrice);
+    const approxUnitAud = toAud(unitPrice);
+    const approxTotalUsd = toUsd(totalPrice);
 
     const isWithoutTransfer = packageType.toLowerCase().includes("without");
 

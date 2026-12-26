@@ -9,11 +9,10 @@ import { HiChevronRight } from "react-icons/hi";
 import { FaWhatsapp } from "react-icons/fa";
 import { FiMapPin, FiClock, FiCheckCircle, FiChevronDown, FiSearch, FiCheck } from "react-icons/fi";
 
+import { toUsd } from "@/lib/config";
 import Navbar from "@/app/components/navbar";
 import Footer from '../components/footer';
 import Switcher from '../components/switcher';
-
-const USD_RATE = 16000;
 
 const PICKUP_AREAS = [
     { label: "Seminyak / Legian / Kuta (Pick-up ~06:30 – 07:00 AM)", window: "06:30 - 07:00 AM" },
@@ -51,7 +50,7 @@ function CheckoutContent() {
         }
     }
     const totalPrice = unitPrice * pax;
-    const approxTotalUsd = Math.round(totalPrice / USD_RATE);
+    const approxTotalUsd = toUsd(totalPrice);
 
     // 3. State untuk Form Pengguna & Pemilih Kode Negara WhatsApp
     const [name, setName] = useState("");

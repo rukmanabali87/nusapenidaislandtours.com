@@ -17,8 +17,7 @@ import Client from "@/app/components/client";
 import RelatedTours from "@/app/components/related-tours";
 import BookingCard from "@/app/components/booking-card";
 import { productPrices } from "@/app/data/price";
-
-const USD_RATE = 16000;
+import { toUsd } from "@/lib/config";
 
 export default function TourDetailPage({ data }) {
 
@@ -44,8 +43,8 @@ export default function TourDetailPage({ data }) {
     const priceGroups = productPrices[slug] ? Object.values(productPrices[slug])[0] : null;
     const twoPaxPrice = priceGroups ? (priceGroups[2] || Object.values(priceGroups)[0]) : 0;
     const lowestPrice = priceGroups ? Math.min(...Object.values(priceGroups)) : 0;
-    const approxLowestUsd = lowestPrice ? Math.round(lowestPrice / USD_RATE) : 0;
-    const approxTwoPaxUsd = twoPaxPrice ? Math.round(twoPaxPrice / USD_RATE) : 0;
+    const approxLowestUsd = toUsd(lowestPrice);
+    const approxTwoPaxUsd = toUsd(twoPaxPrice);
 
     return (
         <div className="pb-20 md:pb-0">
