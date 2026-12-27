@@ -1,6 +1,7 @@
 'use client'
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { FiPlay } from 'react-icons/fi';
 
 export default function VideoModalOne(){
     const [isOpen, setOpen] = useState(false);
@@ -8,7 +9,7 @@ export default function VideoModalOne(){
         <>
         <div className="lg:col-span-4 md:col-span-5 md:text-center md:order-2 order-1">
             <Link href="#!" scroll={false} onClick={() => setOpen(true)} className="lightbox lg:h-24 h-20 lg:w-24 w-20 rounded-full shadow-lg dark:shadow-gray-800 inline-flex items-center justify-center bg-white hover:bg-primary text-primary hover:text-white duration-500 ease-in-out mx-auto">
-                <i className="mdi mdi-play inline-flex items-center justify-center text-3xl"></i>
+                <FiPlay className="size-8" />
             </Link>
         </div>
         {isOpen && 

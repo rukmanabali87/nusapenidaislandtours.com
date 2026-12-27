@@ -1,9 +1,0 @@
-# *
-User-agent: *
-Allow: /
-
-# Host
-Host: https://www.nusapenidaislandtours.com
-
-# Sitemaps
-Sitemap: https://www.nusapenidaislandtours.com/sitemap.xml

@@ -1061,26 +1061,56 @@ export const blogData = [
     {
         id: 1,
         image: '/images/blog/1.jpg',
-        date: '13th Sep 2024',
-        title: 'The Natural Wonders of Nusa Penida',
-        desc: 'Nusa Penida is famous for its towering limestone cliffs and stunning white sand beaches. Some must-visit spots',
-        tag: 'Travel'
+        date: '15th Nov 2026',
+        readTime: '4 Min Read',
+        title: 'The Natural Wonders of West Nusa Penida: Kelingking to Crystal Bay',
+        desc: 'Discover why Kelingking T-Rex Cliff, Broken Beach, Angel’s Billabong, and Crystal Bay make West Nusa Penida Bali’s most breathtaking day trip.',
+        tag: 'Island Guide',
+        recommendedSlug: 'west-nusa-penida-tour',
+        recommendedTitle: 'Book Our Best-Selling West Nusa Penida Private Tour',
+        paragraphs: [
+            "Just a 45-minute fast boat crossing from Sanur Harbor in Bali, West Nusa Penida feels like a completely different world. Towering 200-meter limestone cliffs plunge straight into electric-blue Indian Ocean swells, creating coastal formations that look untouched by time.",
+            "The undeniable icon of the western coast is Kelingking Beach—famously nicknamed the T-Rex Cliff for its dinosaur-shaped headland guarding a secluded white-sand cove below. Arriving with an experienced local driver-guide ensures you know the best cliff-top vantage points for wide-angle photos away from the busiest bottlenecks.",
+            "A short scenic drive away sit two neighboring geological wonders: Broken Beach (Pasih Uug), a collapsed sea cave forming a natural stone bridge over a turquoise lagoon where manta rays occasionally glide beneath, and Angel’s Billabong, a crystal-clear tidal rock pool etched into volcanic stone right above crashing ocean waves.",
+            "Most private day trips wrap up the afternoon at Crystal Bay—a calm, palm-fringed cove facing west with gentle waters ideal for swimming, cooling off after cliff sightseeing, or snorkeling over colorful coral gardens before catching the 4:30 PM fast boat back to Sanur."
+        ],
+        quote: "Tip from our local island drivers: Stick to one coast per day so you never feel rushed—West Nusa Penida gives you four world-class stops at a relaxed holiday pace."
     },
     {
         id: 2,
         image: '/images/blog/2.jpg',
-        date: '29th Nov 2024',
-        title: 'Travel Tips for Nusa Penida',
-        desc: 'The best way to reach Nusa Penida is by fast boat from Sanur, Bali, and to make the most of your visit',
-        tag: 'Tour'
+        date: '2nd Dec 2026',
+        readTime: '5 Min Read',
+        title: 'Essential Nusa Penida Day Trip Tips: Fast Boats, Roads & What to Pack',
+        desc: 'Planning a day trip from Bali to Nusa Penida? Here is everything foreign visitors need to know about Sanur fast boats, island roads, and comfort.',
+        tag: 'Travel Tips',
+        recommendedSlug: 'west-nusa-penida-tour',
+        recommendedTitle: 'Explore Stress-Free on Our All-Inclusive Private Day Tour',
+        paragraphs: [
+            "Getting to Nusa Penida from mainland Bali is straightforward when your transfers are coordinated end-to-end. Morning fast boats depart Sanur Beach Harbor between 7:30 AM and 8:30 AM, arriving on Nusa Penida in roughly 40 to 45 minutes. Having an official check-in office right at Sanur Harbor means your boarding passes are ready on arrival without queuing at multiple ticket booths.",
+            "Why do seasoned Bali travelers strongly recommend booking a private air-conditioned car with a local island driver instead of renting a scooter? Unlike flat coastal roads in Seminyak or Sanur, Nusa Penida’s hills feature narrow, winding, and uneven stretches. A native island driver navigates every turn safely while you relax in air-conditioned comfort between stops.",
+            "For your day pack, bring reef-safe sunscreen, sunglasses, a hat, comfortable walking shoes or sturdy sandals for rocky cliff viewpoints, and swimwear plus a light change of clothes if you plan to dip in Crystal Bay. If you are prone to seasickness, taking motion-sickness medication 30 minutes before boarding the fast boat keeps the crossing smooth.",
+            "Finally, booking an all-inclusive package that already covers round-trip fast boats, attraction entrance tickets, island government retribution fees, lunch, and full travel insurance saves you from carrying stacks of small cash or negotiating prices at every stop."
+        ],
+        quote: "Traveling from Canggu, Seminyak, Ubud, or Kuta? Choose door-to-door Bali hotel pick-up, or meet directly at our Sanur Harbor check-in office by 7:45 AM for maximum value."
     },
     {
         id: 3,
         image: '/images/blog/3.jpg',
-        date: '29th Dec 2024',
-        title: 'Why Nusa Penida Should Be on Your Bucket List',
-        desc: 'The island offers a unique experience different from mainland Bali: tranquility, raw natural beauty, and thrilling adventures. ',
-        tag: 'Tourist'
+        date: '18th Dec 2026',
+        readTime: '4 Min Read',
+        title: 'Swimming with Wild Manta Rays in Nusa Penida: What to Expect',
+        desc: 'From Manta Bay to Crystal Bay coral gardens, learn how to combine Nusa Penida’s iconic cliff viewpoints with an unforgettable snorkeling adventure.',
+        tag: 'Snorkeling',
+        recommendedSlug: 'west-nusa-penida-snorkeling-tour',
+        recommendedTitle: 'See Our Best-Selling West Nusa Penida + Snorkeling Tour',
+        paragraphs: [
+            "Nusa Penida sits inside a nutrient-rich marine protected area that attracts reef manta rays year-round. With wingspans reaching over three to four meters, watching these gentle giants glide effortlessly beneath you is consistently voted the #1 bucket-list memory by travelers visiting Bali.",
+            "On a combined West Nusa Penida + Snorkeling private day trip, you get the best of both worlds in a single day: morning snorkeling across prime spots such as Manta Bay, Gamat Bay, Wall Point, and Crystal Bay (adjusted daily by our boat captains for the calmest sea conditions), followed by afternoon land visits to Kelingking Beach, Broken Beach, and Angel’s Billabong.",
+            "Even first-time snorkelers feel comfortable thanks to provided masks, snorkels, fins, life jackets, and attentive local boat guides who enter the water with you—plus underwater GoPro photo and video documentation so you can focus entirely on the marine life.",
+            "Because ocean swells are calmest in the morning, early departures from Sanur Harbor give you the clearest underwater visibility and the highest chance of spotting manta rays and sea turtles."
+        ],
+        quote: "All snorkeling gear, towels, underwater GoPro photos, island lunch, and full trip insurance are included—just bring your swimwear and sense of adventure!"
     },
     // {
     //     id: 4,

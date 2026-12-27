@@ -3,7 +3,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-import { FiUsers, FiAward } from 'react-icons/fi';
+import { FiUsers, FiAward, FiChevronRight } from 'react-icons/fi';
 
 export default function About(){
     return(
@@ -13,11 +13,10 @@ export default function About(){
                     <div className="relative">
                         <Image
                             src='/images/kelingking-viewpoint.jpg'
-                            width={0}
-                            height={0}
-                            sizes="100vw"
-                            style={{width:'90%', height:'auto'}}
-                            className="mx-auto rounded-3xl shadow dark:shadow-gray-700 w-[90%]"
+                            width={600}
+                            height={750}
+                            sizes="(max-width: 768px) 90vw, 40vw"
+                            className="mx-auto rounded-3xl shadow dark:shadow-gray-700 w-[90%] h-auto"
                             alt="Kelingking Beach Viewpoint Nusa Penida"
                         />
 
@@ -51,14 +50,15 @@ export default function About(){
                             Discover the best of Nusa Penida with a licensed local operator (PT. Rejeki Utama Kencana) with offices right at Sanur Harbor and on Nusa Penida Island. Enjoy private air-conditioned transport, experienced local driver-guides who know the best photo spots, transparent pricing, and flexible Pay on the Spot options.
                         </p>
 
-                        <Link href="/packages" className="py-2.5 px-5 inline-block tracking-wide align-middle duration-500 text-base text-center bg-primary hover:bg-primary/90 text-white rounded-md font-medium">
-                            Explore Tour Packages <i className="mdi mdi-chevron-right align-middle ms-0.5"></i>
+                        <Link href="/packages" className="py-2.5 px-5 inline-flex items-center gap-1.5 tracking-wide align-middle duration-300 text-base text-center bg-primary hover:bg-primary/90 text-white rounded-md font-medium">
+                            <span>Explore Tour Packages</span>
+                            <FiChevronRight className="size-4" />
                         </Link>
                     </div>
                 </div>
 
                 <div className="absolute bottom-0 start-1/3 -z-1">
-                    <img src='/images/map-plane-big.png' className="lg:w-[600px] w-96" alt=""/>
+                    <img src='/images/map-plane-big.png' width="600" height="300" loading="lazy" className="lg:w-[600px] w-96 h-auto" alt="Flight route decorative illustration"/>
                 </div>
             </div>
         </div>

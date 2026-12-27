@@ -39,6 +39,15 @@ const operationsHighlights = [
     }
 ];
 
+export const metadata = {
+    title: "About Us – Official Sanur Harbor & Nusa Penida Operator | Nusa Penida Island Tours",
+    description:
+        "Learn about Nusa Penida Island Tours (PT. Rejeki Utama Kencana). Licensed Bali tour operator with check-in offices at Sanur Harbor & Ped, Nusa Penida and 4.8★ TripAdvisor reviews.",
+    alternates: {
+        canonical: "/aboutus",
+    },
+};
+
 export default function Aboutus(){
     return(
         <>
@@ -56,9 +65,9 @@ export default function Aboutus(){
 
             <div className="container relative">
                 <div className="grid grid-cols-1 pb-8 text-center mt-10">
-                    <h3 className="text-4xl leading-normal tracking-wider font-semibold text-white">
+                    <h1 className="text-4xl leading-normal tracking-wider font-semibold text-white">
                         About Us
-                    </h3>
+                    </h1>
                 </div>
             </div>
 

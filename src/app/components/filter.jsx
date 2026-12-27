@@ -1,5 +1,6 @@
 'use client'
 import React, { useState } from "react";
+import { MdStar, MdStarBorder } from "react-icons/md";
 
 export default function Filter(){
     let [minValue, setMinValue] = useState(50)
@@ -44,11 +45,11 @@ export default function Filter(){
                             <input className="form-checkbox size-4 appearance-none rounded border border-gray-200 dark:border-gray-800 accent-red-600 checked:appearance-auto dark:accent-red-600 focus:border-red-300 focus:ring-0 focus:ring-offset-0 focus:ring-red-200 focus:ring-opacity-50 me-2" type="checkbox" value="" id="5star"/>
                             <label className="form-checkbox-label text-slate-400" htmlFor="5star">
                                 <ul className="font-medium list-none space-x-1">
-                                    <li className="inline"><i className="mdi mdi-star text-amber-400 align-middle"></i></li>
-                                    <li className="inline"><i className="mdi mdi-star text-amber-400 align-middle"></i></li>
-                                    <li className="inline"><i className="mdi mdi-star text-amber-400 align-middle"></i></li>
-                                    <li className="inline"><i className="mdi mdi-star text-amber-400 align-middle"></i></li>
-                                    <li className="inline"><i className="mdi mdi-star text-amber-400 align-middle"></i></li>
+                                    <li className="inline"><MdStar className="inline text-amber-400 text-lg" /></li>
+                                    <li className="inline"><MdStar className="inline text-amber-400 text-lg" /></li>
+                                    <li className="inline"><MdStar className="inline text-amber-400 text-lg" /></li>
+                                    <li className="inline"><MdStar className="inline text-amber-400 text-lg" /></li>
+                                    <li className="inline"><MdStar className="inline text-amber-400 text-lg" /></li>
                                 </ul>
                             </label>
                         </div>
@@ -56,11 +57,11 @@ export default function Filter(){
                             <input className="form-checkbox size-4 appearance-none rounded border border-gray-200 dark:border-gray-800 accent-red-600 checked:appearance-auto dark:accent-red-600 focus:border-red-300 focus:ring-0 focus:ring-offset-0 focus:ring-red-200 focus:ring-opacity-50 me-2" type="checkbox" value="" id="4star"/>
                             <label className="form-checkbox-label text-slate-400" htmlFor="4star">
                                 <ul className="font-medium list-none space-x-1">
-                                    <li className="inline"><i className="mdi mdi-star text-amber-400 align-middle"></i></li>
-                                    <li className="inline"><i className="mdi mdi-star text-amber-400 align-middle"></i></li>
-                                    <li className="inline"><i className="mdi mdi-star text-amber-400 align-middle"></i></li>
-                                    <li className="inline"><i className="mdi mdi-star text-amber-400 align-middle"></i></li>
-                                    <li className="inline"><i className="mdi mdi-star-outline text-slate-200 dark:text-gray-700 align-middle"></i></li>
+                                    <li className="inline"><MdStar className="inline text-amber-400 text-lg" /></li>
+                                    <li className="inline"><MdStar className="inline text-amber-400 text-lg" /></li>
+                                    <li className="inline"><MdStar className="inline text-amber-400 text-lg" /></li>
+                                    <li className="inline"><MdStar className="inline text-amber-400 text-lg" /></li>
+                                    <li className="inline"><MdStarBorder className="inline text-slate-300 dark:text-gray-700 text-lg" /></li>
                                 </ul>
                             </label>
                         </div>
@@ -68,11 +69,11 @@ export default function Filter(){
                             <input className="form-checkbox size-4 appearance-none rounded border border-gray-200 dark:border-gray-800 accent-red-600 checked:appearance-auto dark:accent-red-600 focus:border-red-300 focus:ring-0 focus:ring-offset-0 focus:ring-red-200 focus:ring-opacity-50 me-2" type="checkbox" value="" id="3star"/>
                             <label className="form-checkbox-label text-slate-400" htmlFor="3star">
                                 <ul className="font-medium list-none space-x-1">
-                                    <li className="inline"><i className="mdi mdi-star text-amber-400 align-middle"></i></li>
-                                    <li className="inline"><i className="mdi mdi-star text-amber-400 align-middle"></i></li>
-                                    <li className="inline"><i className="mdi mdi-star text-amber-400 align-middle"></i></li>
-                                    <li className="inline"><i className="mdi mdi-star-outline text-slate-200 dark:text-gray-700 align-middle"></i></li>
-                                    <li className="inline"><i className="mdi mdi-star-outline text-slate-200 dark:text-gray-700 align-middle"></i></li>
+                                    <li className="inline"><MdStar className="inline text-amber-400 text-lg" /></li>
+                                    <li className="inline"><MdStar className="inline text-amber-400 text-lg" /></li>
+                                    <li className="inline"><MdStar className="inline text-amber-400 text-lg" /></li>
+                                    <li className="inline"><MdStarBorder className="inline text-slate-300 dark:text-gray-700 text-lg" /></li>
+                                    <li className="inline"><MdStarBorder className="inline text-slate-300 dark:text-gray-700 text-lg" /></li>
                                 </ul>
                             </label>
                         </div>
@@ -80,11 +81,11 @@ export default function Filter(){
                             <input className="form-checkbox size-4 appearance-none rounded border border-gray-200 dark:border-gray-800 accent-red-600 checked:appearance-auto dark:accent-red-600 focus:border-red-300 focus:ring-0 focus:ring-offset-0 focus:ring-red-200 focus:ring-opacity-50 me-2" type="checkbox" value="" id="2star"/>
                             <label className="form-checkbox-label text-slate-400" htmlFor="2star">
                                 <ul className="font-medium list-none space-x-1">
-                                    <li className="inline"><i className="mdi mdi-star text-amber-400 align-middle"></i></li>
-                                    <li className="inline"><i className="mdi mdi-star text-amber-400 align-middle"></i></li>
-                                    <li className="inline"><i className="mdi mdi-star-outline text-slate-200 dark:text-gray-700 align-middle"></i></li>
-                                    <li className="inline"><i className="mdi mdi-star-outline text-slate-200 dark:text-gray-700 align-middle"></i></li>
-                                    <li className="inline"><i className="mdi mdi-star-outline text-slate-200 dark:text-gray-700 align-middle"></i></li>
+                                    <li className="inline"><MdStar className="inline text-amber-400 text-lg" /></li>
+                                    <li className="inline"><MdStar className="inline text-amber-400 text-lg" /></li>
+                                    <li className="inline"><MdStarBorder className="inline text-slate-300 dark:text-gray-700 text-lg" /></li>
+                                    <li className="inline"><MdStarBorder className="inline text-slate-300 dark:text-gray-700 text-lg" /></li>
+                                    <li className="inline"><MdStarBorder className="inline text-slate-300 dark:text-gray-700 text-lg" /></li>
                                 </ul>
                             </label>
                         </div>
@@ -92,11 +93,11 @@ export default function Filter(){
                             <input className="form-checkbox size-4 appearance-none rounded border border-gray-200 dark:border-gray-800 accent-red-600 checked:appearance-auto dark:accent-red-600 focus:border-red-300 focus:ring-0 focus:ring-offset-0 focus:ring-red-200 focus:ring-opacity-50 me-2" type="checkbox" value="" id="1star"/>
                             <label className="form-checkbox-label text-slate-400" htmlFor="1star">
                                 <ul className="font-medium list-none space-x-1">
-                                    <li className="inline"><i className="mdi mdi-star text-amber-400 align-middle"></i></li>
-                                    <li className="inline"><i className="mdi mdi-star-outline text-slate-200 dark:text-gray-700 align-middle"></i></li>
-                                    <li className="inline"><i className="mdi mdi-star-outline text-slate-200 dark:text-gray-700 align-middle"></i></li>
-                                    <li className="inline"><i className="mdi mdi-star-outline text-slate-200 dark:text-gray-700 align-middle"></i></li>
-                                    <li className="inline"><i className="mdi mdi-star-outline text-slate-200 dark:text-gray-700 align-middle"></i></li>
+                                    <li className="inline"><MdStar className="inline text-amber-400 text-lg" /></li>
+                                    <li className="inline"><MdStarBorder className="inline text-slate-300 dark:text-gray-700 text-lg" /></li>
+                                    <li className="inline"><MdStarBorder className="inline text-slate-300 dark:text-gray-700 text-lg" /></li>
+                                    <li className="inline"><MdStarBorder className="inline text-slate-300 dark:text-gray-700 text-lg" /></li>
+                                    <li className="inline"><MdStarBorder className="inline text-slate-300 dark:text-gray-700 text-lg" /></li>
                                 </ul>
                             </label>
                         </div>

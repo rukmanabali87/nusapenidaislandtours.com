@@ -4,7 +4,7 @@ import Image from "next/image";
 import { FaWhatsapp, FaEnvelope } from "react-icons/fa";
 
 import { footerCompany, footerSocial } from "../data/data";
-import { FiMapPin, FiPhone } from "react-icons/fi";
+import { FiMapPin, FiPhone, FiChevronRight } from "react-icons/fi";
 
 export default function Footer() {
   return (
@@ -85,10 +85,10 @@ export default function Footer() {
                           <li className="mt-[10px] first:mt-0" key={index}>
                             <Link
                               href={item.link}
-                              className="text-gray-300 hover:text-gray-400 duration-500 ease-in-out"
+                              className="inline-flex items-center gap-1 text-gray-300 hover:text-white duration-300 ease-in-out"
                             >
-                              <i className="mdi mdi-chevron-right"></i>{" "}
-                              {item.name}
+                              <FiChevronRight className="size-4 shrink-0" />
+                              <span>{item.name}</span>
                             </Link>
                           </li>
                         );

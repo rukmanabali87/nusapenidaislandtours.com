@@ -61,30 +61,30 @@ export default function classNavbar({navclass, navlight, manuclass}){
                 {navlight && (
                     <Link className="logo" href="/">
                         <span className="inline-block dark:hidden">
-                            <Image src='/images/logo-nusa-penida-dark.png' width={133} height={28} className="h-7 l-dark" alt=""/>
-                            <Image src='/images/logo-nusa-penida-light.png' width={133} height={28} className="h-7 l-light" alt=""/>
+                            <Image src='/images/logo-nusa-penida-dark.png' width={133} height={28} className="h-7 l-dark" alt="Nusa Penida Island Tours"/>
+                            <Image src='/images/logo-nusa-penida-light.png' width={133} height={28} className="h-7 l-light" alt="Nusa Penida Island Tours"/>
                         </span>
-                        <Image src='/images/logo-nusa-penida-light.png' width={133} height={28} className="hidden dark:inline-block" alt=""/>
+                        <Image src='/images/logo-nusa-penida-light.png' width={133} height={28} className="hidden dark:inline-block" alt="Nusa Penida Island Tours"/>
                     </Link>
                 )}
                 {!navlight && (
                     <Link className="logo" href="/">
                         <div>
-                            <Image src='/images/logo-nusa-penida-dark.png' width={133} height={28} className="h-7 inline-block dark:hidden" alt=""/>
-                            <Image src='/images/logo-nusa-penida-light.png' width={133} height={28} className="h-7 hidden dark:inline-block" alt=""/>
+                            <Image src='/images/logo-nusa-penida-dark.png' width={133} height={28} className="h-7 inline-block dark:hidden" alt="Nusa Penida Island Tours"/>
+                            <Image src='/images/logo-nusa-penida-light.png' width={133} height={28} className="h-7 hidden dark:inline-block" alt="Nusa Penida Island Tours"/>
                         </div>
                     </Link>
                 )}
 
                 <div className="menu-extras">
                     <div className="menu-item">
-                        <Link href="#" className={`navbar-toggle ${isToggle ? 'open' : ''}`} id="isToggle" onClick={() =>toggleMenu()}>
+                        <button type="button" aria-label="Toggle navigation menu" className={`navbar-toggle ${isToggle ? 'open' : ''}`} id="isToggle" onClick={() =>toggleMenu()}>
                             <div className="lines">
                                 <span></span>
                                 <span></span>
                                 <span></span>
                             </div>
-                        </Link>
+                        </button>
                     </div>
                 </div>
 

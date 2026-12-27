@@ -4,6 +4,15 @@ import Switcher from "../components/switcher";
 import Footer from "../components/footer";
 import { HiChevronRight } from "react-icons/hi";
 
+export const metadata = {
+    title: "Terms & Conditions | Nusa Penida Island Tours",
+    description:
+        "Read the booking, cancellation, refund, and travel insurance terms and conditions for Nusa Penida Island Tours (PT. Rejeki Utama Kencana).",
+    alternates: {
+        canonical: "/terms",
+    },
+};
+
 // Data untuk General Terms & Cancellation Policy
 const termsSections = [
     {

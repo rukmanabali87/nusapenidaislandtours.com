@@ -4,6 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/swiper-bundle.css";
 import { FiCheckCircle, FiExternalLink } from "react-icons/fi";
+import { MdStar } from "react-icons/md";
 
 import { ClientData, TRIPADVISOR_REVIEW_URL } from "../data/data";
 
@@ -45,12 +46,10 @@ export default function Client() {
                             <SwiperSlide key={index} className="h-auto">
                                 <div className="text-center h-full flex flex-col justify-between px-1 py-2">
                                     <div className="content relative rounded-lg shadow dark:shadow-gray-700 p-6 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 before:content-[''] before:absolute before:start-1/2 before:-bottom-[4px] before:box-border before:border-8 before:rotate-[45deg] before:border-t-transparent before:border-e-white dark:before:border-e-slate-900 before:border-b-white dark:before:border-b-slate-900 before:border-s-transparent before:shadow-testi dark:before:shadow-gray-700 before:origin-top-left">
-                                        <ul className="list-none mb-3 text-amber-400">
-                                            <li className="inline"><i className="mdi mdi-star text-lg"></i></li>
-                                            <li className="inline"><i className="mdi mdi-star text-lg"></i></li>
-                                            <li className="inline"><i className="mdi mdi-star text-lg"></i></li>
-                                            <li className="inline"><i className="mdi mdi-star text-lg"></i></li>
-                                            <li className="inline"><i className="mdi mdi-star text-lg"></i></li>
+                                        <ul className="flex items-center justify-center gap-0.5 list-none mb-3 text-amber-400">
+                                            {[...Array(5)].map((_, i) => (
+                                                <li key={i} className="inline-flex"><MdStar className="text-lg" /></li>
+                                            ))}
                                         </ul>
                                         <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
                                             {item.desc}

@@ -61,7 +61,7 @@ export default function PackagesClient() {
                 <div className="absolute inset-0 bg-linear-to-b from-slate-900/60 via-slate-900/80 to-slate-900"></div>
                 <div className="container relative">
                     <div className="grid grid-cols-1 pb-8 text-center mt-10">
-                        <h3 className="text-4xl leading-normal tracking-wider font-semibold text-white">All Private Tour Packages</h3>
+                        <h1 className="text-4xl leading-normal tracking-wider font-semibold text-white">All Private Tour Packages</h1>
                     </div>
                 </div>
                 
@@ -108,15 +108,15 @@ export default function PackagesClient() {
                                             <div className="relative overflow-hidden rounded-t-lg shadow-xs mx-3 mt-3">
                                                 <Link href={`/tours/${item.slug}`} className="block overflow-hidden">
                                                     {item.images?.[0]?.src && (
-                                                        <Image
-                                                            src={item.images[0].src}
-                                                            alt={item.images[0].alt || item.productData.title}
-                                                            width={0}
-                                                            height={0}
-                                                            sizes="(max-width: 768px) 100vw, 33vw"
-                                                            style={{ width: "100%", height: "auto" }}
-                                                            className="scale-100 group-hover:scale-105 duration-500"
-                                                        />
+                                                        <div className="relative w-full h-56">
+                                                            <Image
+                                                                src={item.images[0].src}
+                                                                alt={item.images[0].alt || item.productData.title}
+                                                                fill
+                                                                sizes="(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 31vw"
+                                                                className="object-cover object-center scale-100 group-hover:scale-105 duration-500"
+                                                            />
+                                                        </div>
                                                     )}
                                                 </Link>
 

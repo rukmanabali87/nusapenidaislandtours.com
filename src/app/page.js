@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import Tagline from "./components/tagline";
 import Navbar from "./components/navbar";
+import HeroVideo from "./components/hero-video";
 import Search from "./components/search";
 import TopDestinationOne from "./components/top-destination-one";
 import About from "./components/about";
@@ -12,6 +13,7 @@ import Footer from "./components/footer";
 import Switcher from "./components/switcher";
 
 import { products, getLowestPrice, getLowestPriceUsd } from "./data/product";
+import { SITE_URL } from "@/lib/config";
 
 import Blogs from "./components/blogs";
 import Client from "./components/client";
@@ -19,28 +21,84 @@ import Client from "./components/client";
 import { MdArrowForward, MdStar, MdLocalFireDepartment } from "react-icons/md";
 import { FiMapPin, FiShield } from "react-icons/fi";
 
+export const metadata = {
+    alternates: {
+        canonical: "/",
+    },
+};
+
 export default function Home() {
-    // Prioritize Best Seller tours at the very top (important for mobile 1-column & tablet 2-column views)
     const featuredProducts = [...products]
         .sort((a, b) => Number(Boolean(b.isBestSeller)) - Number(Boolean(a.isBestSeller)))
         .slice(0, 6);
 
+    const agencyJsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "TravelAgency",
+                "@id": `${SITE_URL}/#organization`,
+                "name": "Nusa Penida Island Tours",
+                "legalName": "PT. Rejeki Utama Kencana",
+                "url": SITE_URL,
+                "logo": `${SITE_URL}/images/logo-nusa-penida-dark.png`,
+                "image": `${SITE_URL}/images/tours/west-nusa-penida-tour/1.jpg`,
+                "telephone": "+62-822-3308-3081",
+                "email": "hello.nusapenidaislandtours@gmail.com",
+                "priceRange": "IDR 485.000 - IDR 1.500.000",
+                "address": [
+                    {
+                        "@type": "PostalAddress",
+                        "name": "Sanur Harbor Check-In Office",
+                        "streetAddress": "Jalan Pantai Matahari Terbit, Sanur Kaja, Denpasar Selatan",
+                        "addressLocality": "Denpasar",
+                        "addressRegion": "Bali",
+                        "postalCode": "80237",
+                        "addressCountry": "ID"
+                    },
+                    {
+                        "@type": "PostalAddress",
+                        "name": "Nusa Penida Main Office",
+                        "streetAddress": "Jl. Bias Muntig, Ped, Kec. Nusa Penida",
+                        "addressLocality": "Klungkung",
+                        "addressRegion": "Bali",
+                        "postalCode": "80771",
+                        "addressCountry": "ID"
+                    }
+                ],
+                "aggregateRating": {
+                    "@type": "AggregateRating",
+                    "ratingValue": "4.8",
+                    "reviewCount": "3700",
+                    "bestRating": "5",
+                    "worstRating": "1"
+                },
+                "sameAs": [
+                    "https://www.facebook.com/nusapenidaislandtours",
+                    "https://www.instagram.com/nusapenidaislandtours",
+                    "https://www.tiktok.com/@nusapenidaislandtours"
+                ]
+            },
+            {
+                "@type": "WebSite",
+                "@id": `${SITE_URL}/#website`,
+                "url": SITE_URL,
+                "name": "Nusa Penida Island Tours",
+                "publisher": { "@id": `${SITE_URL}/#organization` }
+            }
+        ]
+    };
+
     return (
         <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(agencyJsonLd) }}
+            />
             <Tagline />
             <Navbar navclass="defaultscroll is-sticky tagline-height" navlight={true} manuclass="!justify-end nav-light" />
             <section className="relative w-full h-screen overflow-hidden">
-                <video
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="none"
-                    poster="/images/bg/wide-view-kelingking-beach.jpg"
-                    className="absolute inset-0 w-full h-full object-cover"
-                >
-                    <source src="/videos/landing-page.mp4" type="video/mp4" />
-                </video>
+                <HeroVideo />
 
                 <div className="absolute inset-0 bg-slate-900/45"></div>
                 <div className="container relative h-full flex items-center">
@@ -51,9 +109,9 @@ export default function Home() {
                                 <span>Official Sanur Harbor Operator • All-In & Fully Insured</span>
                             </div>
 
-                            <h5 className="text-3xl font-dancing! text-white mb-3">
+                            <p className="text-3xl font-dancing! text-white mb-3">
                                 Discover the Beauty of Nusa Penida
-                            </h5>
+                            </p>
 
                             <h1 className="font-bold text-white lg:leading-normal leading-tight text-4xl lg:text-6xl mb-5">
                                 Leave the Road, <br /> Sail to the Island
@@ -113,15 +171,15 @@ export default function Home() {
                                         <div className="relative overflow-hidden rounded-t-lg shadow-xs mx-3 mt-3">
                                             <Link href={`/tours/${item.slug}`} className="block overflow-hidden">
                                                 {item.images?.[0]?.src && (
-                                                    <Image
-                                                        src={item.images[0].src}
-                                                        alt={item.images[0].alt || item.productData.title}
-                                                        width={0}
-                                                        height={0}
-                                                        sizes="(max-width: 768px) 100vw, 33vw"
-                                                        style={{ width: "100%", height: "auto" }}
-                                                        className="scale-100 group-hover:scale-105 duration-500"
-                                                    />
+                                                    <div className="relative w-full h-56">
+                                                        <Image
+                                                            src={item.images[0].src}
+                                                            alt={item.images[0].alt || item.productData.title}
+                                                            fill
+                                                            sizes="(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 31vw"
+                                                            className="object-cover object-center scale-100 group-hover:scale-105 duration-500"
+                                                        />
+                                                    </div>
                                                 )}
                                             </Link>
 

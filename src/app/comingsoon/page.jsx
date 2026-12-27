@@ -51,7 +51,7 @@ export default function comingsoon(){
                             </div>
                         </div>
                         <div className="text-center">
-                            <p className="mb-0 text-slate-400">© {new Date().getFullYear()} Travosy. Design & Develop with <i className="mdi mdi-heart text-primary-600"></i> by <Link href="https://shreethemes.in/" target="_blank" className="text-reset">Shreethemes</Link>.</p>
+                            <p className="mb-0 text-slate-400">© {new Date().getFullYear()} PT. Rejeki Utama Kencana • Nusa Penida Island Tours</p>
                         </div>
                     </div>
                 </div>

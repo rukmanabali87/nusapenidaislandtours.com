@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { FiChevronRight } from "react-icons/fi";
 import { helpAbout } from "../data/data";
 
 export default function HelpcenterAbout(){
@@ -26,7 +27,7 @@ export default function HelpcenterAbout(){
                                 <p className="text-slate-400 mt-3">{item.desc}</p>
                                 
                                 <div className="mt-5">
-                                    <Link href={item.link} className="text-primary">Read More <i className="mdi mdi-chevron-right"></i></Link>
+                                    <Link href={item.link} className="inline-flex items-center gap-1 text-primary">Read More <FiChevronRight className="size-4" /></Link>
                                 </div>
                             </div>
                         </div>
