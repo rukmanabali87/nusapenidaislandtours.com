@@ -16,6 +16,7 @@ import TourInclusions from "@/app/components/tour-inclusions";
 import Client from "@/app/components/client";
 import RelatedTours from "@/app/components/related-tours";
 import BookingCard from "@/app/components/booking-card";
+import MobileStickyBar from "@/app/components/mobile-sticky-bar";
 import { productPrices } from "@/app/data/price";
 import { toUsd } from "@/lib/config";
 
@@ -136,8 +137,8 @@ export default function TourDetailPage({ data }) {
                             <p className="text-xs text-emerald-800 dark:text-emerald-300 font-medium">
                                 2 Guests: IDR {twoPaxPrice.toLocaleString("id-ID")}/pax (~USD ${approxTwoPaxUsd})
                             </p>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                                Book online in 1 min • Pay on the Spot available
+                            <p className="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
+                                No upfront payment • Instant WhatsApp confirmation
                             </p>
                         </div>
                         <a
@@ -182,29 +183,14 @@ export default function TourDetailPage({ data }) {
             <RelatedTours currentSlug={slug} />
         </section>
 
-        {/* Sticky Bottom Booking Bar for Mobile Visitors */}
-        <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-4 py-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
-            <div className="flex items-center justify-between gap-3 max-w-lg mx-auto">
-                <div>
-                    <span className="block text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
-                        All-In & Insured • Pay on Spot
-                    </span>
-                    <div className="flex items-baseline gap-1">
-                        <span className="text-xs text-slate-500">From</span>
-                        <span className="text-base font-bold text-slate-900 dark:text-white">
-                            IDR {lowestPrice.toLocaleString("id-ID")}
-                        </span>
-                        <span className="text-xs text-slate-400">(~$${approxLowestUsd})</span>
-                    </div>
-                </div>
-                <a
-                    href="#sidebar"
-                    className="py-2.5 px-5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm shrink-0"
-                >
-                    Book / Check Price
-                </a>
-            </div>
-        </div>
+        <MobileStickyBar
+            slug={slug}
+            title={productData.title}
+            lowestPrice={lowestPrice}
+            approxLowestUsd={approxLowestUsd}
+            twoPaxPrice={twoPaxPrice}
+            approxTwoPaxUsd={approxTwoPaxUsd}
+        />
 
         <Footer />
         <Switcher />

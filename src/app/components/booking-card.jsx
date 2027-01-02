@@ -224,6 +224,10 @@ export default function BookingCard({ price = 0, slug }) {
                                 <FaWhatsapp className="w-5 h-5" />
                                 Book Now • Pay on the Spot
                             </button>
+
+                            <p className="text-[11.5px] text-center text-emerald-700 dark:text-emerald-400 font-medium">
+                                No upfront payment • Instant WhatsApp confirmation
+                            </p>
                         </div>
 
                         <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-1.5 text-xs text-slate-500 dark:text-slate-400">
